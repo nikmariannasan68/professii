@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мир профессий</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  детская энциклопедия: яркая, дружелюбная, но порядок как в хорошем учебнике
+   IDEA   иллюстрированные карточки-«угадайки» из энциклопедии профессий
+   PICTURE каждая профессия — своя сцена: человек за работой и его инструменты
+   COLOUR синий разворот обложки, солнечно-жёлтый акцент, коралл для важного; у каждого раздела свой фон
+   TYPE   Rubik 800 для заголовков + Nunito для текста
+   LAYOUT обложка с коллажем → вкладки → рабочая область; на телефоне всё в одну колонку */
+:root{color-scheme:light;--bg:#f4f7ff;--ink:#1d2540;--mut:#5a6480;--blue:#2867f0;--blue2:#1b4fc4;--sun:#ffc727;--coral:#ff5a5f;--green:#1d9a4a;--card:#fff;--line:#dfe5f3;--name:#1d5fd1;--do:#d96200;--ben:#178a3a}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Nunito,Arial,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px;border-radius:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+[hidden]{display:none!important}
+/* обложка */
+.hero{background:radial-gradient(circle at 85% 20%,#4f8bff 0,transparent 45%),radial-gradient(circle at 10% 110%,#1b4fc4 0,transparent 50%),var(--blue);color:#fff;padding:22px 0 30px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;text-shadow:0 4px 0 #1b3f9e;letter-spacing:.01em}
+.hero h1 span{color:var(--sun)}
+.sub{font-weight:800;font-size:clamp(16px,2vw,20px);margin:10px 0 14px;color:#dfe9ff}
+.greet{font-size:17px;max-width:60ch;margin:0 0 18px;color:#fff}
+.tbar{display:flex;flex-wrap:wrap;gap:8px}
+.tbtn{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .15s}
+.tbtn:hover{background:rgba(255,255,255,.28)}
+.tbtn:active{transform:scale(.95)}
+.tbtn svg{width:20px;height:20px}
+.collage{position:relative;height:300px}
+.collage .ph{position:absolute;width:56%;border-radius:22px;border:6px solid #fff;box-shadow:0 14px 30px rgba(10,30,90,.35);overflow:hidden}
+.collage .ph:nth-child(1){left:0;top:30px;transform:rotate(-6deg)}
+.collage .ph:nth-child(2){right:0;top:0;transform:rotate(5deg)}
+.collage .ph:nth-child(3){left:22%;top:120px;transform:rotate(-1deg);z-index:2}
+.collage .q{position:absolute;right:6%;bottom:6px;z-index:3;background:var(--sun);color:var(--ink);font:900 22px Rubik,sans-serif;padding:8px 18px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 6px 0 #d9a300}
+/* вкладки */
+.tabs{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 2px 0 var(--line)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-block:10px}
+.tab{border:0;background:#eef2fc;border-radius:16px;padding:10px 8px;font-weight:900;font-size:17px;min-height:52px;transition:transform .15s,background .2s,color .2s}
+.tab:hover{background:#e0e8fb}
+.tab[aria-selected=true]{background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blue2)}
+.tab:active{transform:translateY(2px)}
+main{padding:22px 0 60px}
+.view{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.vhead h2{font-size:clamp(28px,3.6vw,40px)}
+.vhead p{margin:4px 0 0;color:var(--mut)}
+/* общие элементы */
+.btn{border:0;border-radius:14px;padding:10px 18px;min-height:46px;font-weight:900;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue2);transition:transform .12s,box-shadow .12s,filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue2)}
+.btn.sun{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #d9a300}
+.btn.green{background:#22a356;box-shadow:0 4px 0 #17783e}
+.btn.coral{background:var(--coral);box-shadow:0 4px 0 #c93c41}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--line) inset,0 3px 0 var(--line)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;min-height:44px;transition:background .15s}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip small{opacity:.7;font-weight:700}
+.panel{background:#fff;border-radius:24px;box-shadow:0 2px 0 var(--line),0 10px 26px rgba(30,50,120,.07);padding:clamp(16px,2.4vw,26px)}
+.bar{height:14px;background:#e6ebf7;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);border-radius:99px;transition:width .5s}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw}
+/* категории — фон иллюстраций */
+.c-med{background:linear-gradient(160deg,#d8f1ff,#9fd8ff)}
+.c-edu{background:linear-gradient(160deg,#fff1c9,#ffd27a)}
+.c-safe{background:linear-gradient(160deg,#ffe3d9,#ffae96)}
+.c-build{background:linear-gradient(160deg,#fff0cc,#ffc864)}
+.c-trans{background:linear-gradient(160deg,#dde9ff,#a5c2ff)}
+.c-serv{background:linear-gradient(160deg,#ffe4f1,#ffb3d2)}
+.c-agro{background:linear-gradient(160deg,#e2f8d4,#a6e38f)}
+.c-prod{background:linear-gradient(160deg,#e8e9f6,#bfc4e4)}
+svg.scene{display:block;width:100%;height:auto}
+svg.ti{width:100%;height:100%;display:block}
+/* памятка */
+.memo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:#fffbe8;border:3px dashed #ffd45a;border-radius:22px;padding:14px 18px;margin-bottom:18px}
+.memo h3{font-size:20px}
+.memo ol{margin:6px 0;padding-left:22px;display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:800}
+.memo .tpl{margin:0;font-weight:700}
+.memo .tpl b{color:var(--name)}.memo .tpl i{color:var(--do);font-style:normal;font-weight:800}.memo .tpl em{color:var(--ben);font-style:normal;font-weight:800}
+.memo .badge{width:64px;height:64px;border-radius:18px;background:var(--sun);display:grid;place-items:center;font:900 34px Rubik,sans-serif;box-shadow:0 5px 0 #d9a300}
+/* галерея */
+.filters{display:grid;gap:12px;margin-bottom:16px}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:0 14px;min-height:50px}
+.search input{border:0;outline:0;flex:1;font-size:17px;background:transparent;min-height:46px}
+.counter{display:flex;align-items:center;gap:12px;font-weight:800;flex:1 1 260px}
+.counter .bar{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 10px 24px rgba(30,50,120,.08);transition:transform .18s,box-shadow .18s;content-visibility:auto;contain-intrinsic-size:260px 250px;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 2px 0 var(--line),0 16px 30px rgba(30,50,120,.14)}
+.card .pic{position:relative;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.num{position:absolute;left:10px;top:10px;background:#fff;color:var(--ink);font:900 16px Rubik,sans-serif;min-width:36px;height:36px;padding:0 8px;border-radius:12px;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.flag{position:absolute;right:10px;top:10px;font-weight:900;font-size:13px;padding:4px 10px;border-radius:99px;background:#22a356;color:#fff}
+.flag.lat{background:var(--coral)}
+.card .cb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px}
+.card .cb b{font:800 20px Rubik,sans-serif}
+.empty{padding:40px;text-align:center;color:var(--mut);font-weight:800}
+/* модальное окно */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(15,25,60,.6);display:grid;place-items:center;padding:16px;overflow:auto}
+.dlg{background:#fff;border-radius:28px;max-width:1040px;width:100%;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.3);animation:pop .28s cubic-bezier(.2,1.4,.4,1);max-height:calc(100% - 8px);overflow:auto}
+@keyframes pop{from{transform:scale(.9) rotateY(25deg);opacity:0}to{transform:none;opacity:1}}
+.x{position:absolute;right:12px;top:12px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font:900 24px Rubik,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.mcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.mpic{position:relative;display:flex;align-items:center;border-radius:28px 0 0 28px}
+.mtext{padding:26px 28px 22px;display:flex;flex-direction:column;gap:12px}
+.mcat{margin:0;font-weight:800;color:var(--mut);font-size:15px}
+.mtext h2{font-size:clamp(30px,3.6vw,44px)}
+.think{background:#f1f5ff;border-radius:16px;padding:14px 16px;margin:0;font-weight:700}
+.ans{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:a}
+.ans li{background:#f7f9ff;border-radius:16px;padding:10px 14px 10px 52px;position:relative;counter-increment:a}
+.ans li::before{content:counter(a);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:900 15px Rubik,sans-serif;color:#fff;background:var(--name)}
+.ans li:nth-child(2)::before{background:var(--do)}.ans li:nth-child(3)::before{background:var(--ben)}
+.ans .q{display:block;font-size:14px;font-weight:800;color:var(--mut)}
+.a-name{color:var(--name);font-weight:900;font-size:19px}.a-do{color:var(--do);font-weight:800}.a-ben{color:var(--ben);font-weight:800}
+.tline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.tline b{margin-right:4px}
+.tchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:3px 10px 3px 4px;font-weight:700}
+.tchip svg{width:30px;height:30px}
+.mbtns,.mnav{display:flex;flex-wrap:wrap;gap:8px}
+.mnav{justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:2px solid #eef2fc}
+.mnav span{font-weight:800;color:var(--mut)}
+/* игра */
+.gtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;margin-bottom:14px}
+.gstats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 2px 0 var(--line);font-weight:800;text-align:center;min-width:92px}
+.stat b{display:block;font:900 24px Rubik,sans-serif;color:var(--blue)}
+.qcard{max-width:980px;margin:0 auto}
+.qtype{display:inline-block;background:var(--sun);border-radius:99px;padding:4px 14px;font-weight:900;font-size:15px}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qtitle{font-size:clamp(22px,2.8vw,30px);margin:8px 0 14px}
+.qbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.qbody.one{grid-template-columns:minmax(0,1fr)}
+.qpic{border-radius:22px;overflow:hidden}
+.qtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px;border-radius:22px;background:#fff6d8}
+.qtools .tb{background:#fff;border-radius:18px;padding:10px;aspect-ratio:1;box-shadow:0 3px 0 #f1dc9a}
+.qtools .tn{font-size:14px;font-weight:800;text-align:center;margin-top:4px}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:18px;padding:12px 16px;text-align:left;font-weight:800;font-size:18px;min-height:56px;transition:transform .12s,border-color .15s,background .15s;display:flex;align-items:center;gap:12px}
+.opt:hover:not(:disabled){border-color:var(--blue);transform:translateX(3px)}
+.opt .L{flex:none;width:34px;height:34px;border-radius:10px;background:#eef2fc;display:grid;place-items:center;font:900 16px Rubik,sans-serif}
+.opt.sel{border-color:var(--blue);background:#eaf1ff}
+.opt.ok{border-color:#22a356;background:#e3f8ea}
+.opt.bad{border-color:var(--coral);background:#ffe9ea;animation:shake .35s}
+.opt.long{font-size:16px;font-weight:700}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.oddgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.odd{border:3px solid var(--line);background:#fff;border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:15px;transition:transform .12s}
+.odd:hover:not(:disabled){transform:translateY(-3px);border-color:var(--blue)}
+.odd .ic{width:100%;aspect-ratio:1;max-width:120px}
+.odd.ok{border-color:#22a356;background:#e3f8ea}.odd.bad{border-color:var(--coral);background:#ffe9ea;animation:shake .35s}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.match .col{display:grid;gap:10px}
+.mt{border:3px solid var(--line);background:#fff;border-radius:18px;padding:8px 12px;display:flex;align-items:center;gap:12px;font-weight:800;min-height:72px;text-align:left;transition:transform .12s}
+.mt .ic{width:58px;height:58px;flex:none}
+.mt.sel{border-color:var(--blue);background:#eaf1ff;transform:scale(1.02)}
+.mt.done{opacity:.95;cursor:default}
+.mt.bad{border-color:var(--coral);animation:shake .35s}
+.fb{margin-top:16px;border-radius:20px;padding:14px 18px;font-weight:700;animation:fade .25s}
+.fb.good{background:#e3f8ea;border:3px solid #22a356}
+.fb.warn{background:#fff3d6;border:3px solid #ffc727}
+.fb.bad{background:#ffe9ea;border:3px solid var(--coral)}
+.fb h3{font-size:24px;margin-bottom:4px}
+.fb .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* тест */
+.setup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.setup h3{font-size:22px;margin-bottom:10px}
+.lvl{display:grid;gap:10px}
+.lv{border:3px solid var(--line);background:#fff;border-radius:18px;padding:12px 16px;text-align:left;min-height:56px}
+.lv b{display:block;font-size:18px}.lv span{color:var(--mut);font-weight:700;font-size:15px}
+.lv[aria-pressed=true]{border-color:var(--blue);background:#eaf1ff}
+.tprog{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-weight:800;flex-wrap:wrap}
+.tprog .bar{flex:1 1 200px}
+.timer{font:900 20px Rubik,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.instr{background:#f1f5ff;border-left:6px solid var(--blue);border-radius:14px;padding:12px 16px;font-weight:700;margin:0 0 14px}
+.abv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.ph3{border:4px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;padding:0;position:relative;transition:transform .15s,border-color .15s}
+.ph3:hover{transform:translateY(-3px)}
+.ph3[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 4px #bcd2ff}
+.ph3 .lt{position:absolute;left:8px;top:8px;width:40px;height:40px;border-radius:12px;background:#fff;font:900 22px Rubik,sans-serif;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.tonly{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:22px 12px;aspect-ratio:320/220;align-items:center}
+.fld{display:grid;gap:6px;margin-bottom:12px;font-weight:800}
+.fld input,.fld textarea{border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:17px;font-weight:600;background:#fbfcff;width:100%}
+.fld textarea{min-height:70px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--blue);outline:0;background:#fff}
+.crit{display:grid;gap:8px;margin:12px 0}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#f7f9ff;border-radius:14px;padding:8px 12px}
+.cr .auto{font-size:14px;color:var(--mut);font-weight:700}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.seg button{border:0;background:#fff;padding:6px 12px;font-weight:900;min-height:40px}
+.seg button[aria-pressed=true]{background:#22a356;color:#fff}
+.seg button.z[aria-pressed=true]{background:var(--coral)}
+.sample{background:#f3fbf5;border-radius:16px;padding:12px 16px;margin-top:10px}
+.note{font-size:14px;color:var(--mut);font-weight:700;margin:8px 0 0}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.res .stat b{font-size:30px}
+.big{font:900 clamp(56px,9vw,96px) Rubik,sans-serif;color:var(--blue);line-height:1}
+.rhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.err{border-top:2px solid #eef2fc;padding:14px 0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px}
+.err .qpic{border-radius:14px;align-self:start}
+.err p{margin:2px 0}
+.yours{color:var(--coral);font-weight:800}.right{color:var(--ben);font-weight:800}
+/* успехи */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:#fff;border-radius:22px;padding:16px;box-shadow:0 2px 0 var(--line)}
+.tile b{display:block;font:900 34px Rubik,sans-serif;color:var(--blue);white-space:nowrap}
+.tile span{font-weight:800;color:var(--mut)}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rank{background:#fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 2px 0 var(--line);position:relative}
+.rank .md{width:86px;height:86px;margin:0 auto 8px}
+.rank.off .md{filter:grayscale(1);opacity:.4}
+.rank h3{font-size:18px}
+.rank p{margin:6px 0;font-size:14px;color:var(--mut);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.catrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 54px;gap:10px;align-items:center;font-weight:700;font-size:15px;margin:6px 0}
+.catrow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.dip{border-radius:16px;overflow:hidden;position:relative;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.dip img{display:block;width:100%;height:auto}
+.lock{position:absolute;inset:0;background:rgba(255,255,255,.82);display:grid;place-items:center;text-align:center;padding:20px;font-weight:800}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:95;width:100%;height:100%}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important}#printArea img{width:100%}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.collage{height:200px;max-width:520px}.collage .ph{width:46%}.collage .ph:nth-child(3){top:70px;left:27%}.mcard{grid-template-columns:minmax(0,1fr)}.mpic{border-radius:28px 28px 0 0}.setup,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.tabs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{font-size:15px;min-height:46px}.qbody{grid-template-columns:minmax(0,1fr)}.oddgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gtop{grid-template-columns:minmax(0,1fr)}.memo{grid-template-columns:minmax(0,1fr)}.memo .badge{display:none}.abv{grid-template-columns:minmax(0,1fr)}.rhead{grid-template-columns:minmax(0,1fr)}.err{grid-template-columns:80px minmax(0,1fr)}}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .cb{flex-direction:column;align-items:stretch;padding:8px}.card .cb b{font-size:17px;text-align:center}.match{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.mt{padding:6px;font-size:14px}.mt .ic{width:44px;height:44px}.mtext{padding:18px 16px}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>МИР <span>ПРОФЕССИЙ</span></h1>
+      <p class="sub">Окружающий мир • 4 класс • Подготовка к ВПР 2027</p>
+      <p class="greet">Отправляйся в удивительный мир профессий! Рассматривай картинки, узнавай, чем занимаются люди, изучай инструменты, отвечай на вопросы и получай награды. Стань настоящим знатоком профессий и подготовься к ВПР!</p>
+      <div class="tbar">
+        <button class="tbtn" id="bSound" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sw" d="M16 9q2 3 0 6M19 6q4 6 0 12"/></svg><span>Звуки: вкл.</span></button>
+        <button class="tbtn" id="bFull" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Во весь экран</button>
+        <button class="tbtn" id="bMemo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Памятка</button>
+        <button class="tbtn" id="bRandom" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Случайная профессия</button>
+      </div>
+    </div>
+    <div class="collage" id="collage" aria-hidden="true"></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Разделы">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tab-study" data-v="study">🖼️ Изучаем профессии</button>
+    <button class="tab" role="tab" id="tab-guess" data-v="guess">🔍 Угадай профессию</button>
+    <button class="tab" role="tab" id="tab-test" data-v="test">📝 Тест</button>
+    <button class="tab" role="tab" id="tab-success" data-v="success">🏆 Мои успехи</button>
+  </div>
+</nav>
+<main class="wrap">
+  <section id="v-study" class="view">
+    <div class="vhead"><div><h2>Изучаем профессии</h2><p>Сначала догадайся сам, кто изображён на картинке, а потом открой ответ.</p></div></div>
+    <div class="memo-slot"></div>
+    <div class="filters">
+      <div class="frow">
+        <label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5a6480" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Поиск: профессия или инструмент" aria-label="Поиск профессии или инструмента"></label>
+        <div class="counter"><span id="cnt">Изучено 0 из 0</span><div class="bar"><i id="cntBar" style="width:0"></i></div></div>
+      </div>
+      <div class="chips" id="cats"></div>
+      <div class="chips" id="modes"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="v-guess" class="view" hidden>
+    <div class="vhead"><div><h2>Угадай профессию</h2><p>Шесть видов заданий. Отвечай и собирай звёзды!</p></div></div>
+    <div class="memo-slot"></div>
+    <div class="gtop">
+      <div class="filters" style="margin:0">
+        <div class="chips" id="gtypes"></div>
+        <div class="chips" id="gpool"></div>
+      </div>
+      <div class="gstats" id="gstats"></div>
+    </div>
+    <div class="panel qcard" id="gq"></div>
+  </section>
+  <section id="v-test" class="view" hidden>
+    <div class="vhead"><div><h2>Проверочный тест</h2><p>Тренировочные задания в формате подготовки к ВПР. Это не официальные задания ВПР 2027.</p></div></div>
+    <div id="tbox"></div>
+  </section>
+  <section id="v-success" class="view" hidden>
+    <div class="vhead"><div><h2>Мои успехи</h2><p>Здесь видно, сколько ты уже знаешь, и какие награды заработал.</p></div></div>
+    <div id="sbox"></div>
+  </section>
+</main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="dlg" id="dlg"><button class="x" id="mx" type="button" aria-label="Закрыть">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<canvas id="confetti" hidden></canvas>
+<div id="printArea"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<template id="memoTpl">
+  <aside class="memo" aria-label="Памятка">
+    <div class="badge">?</div>
+    <div>
+      <h3>Памятка: как ответить на ВПР</h3>
+      <ol><li>Кто это?</li><li>Что он делает?</li><li>Какую пользу приносит его труд?</li></ol>
+      <p class="tpl">Шаблон: «Это <b>__________</b>. Он (она) <i>__________</i>. Благодаря его (её) работе <em>__________</em>».</p>
+    </div>
+  </aside>
+</template>
+<script>
+/* Мир профессий: библиотека SVG-иллюстраций (инструменты, люди, сцены) */
+window.ART = (function () {
+const K = '#2a3350';
+const W = 'stroke="none"';
+const glove = (c, c2) => `<path d="M30 94V58L18 44Q14 36 22 34L32 44V18Q32 12 38 12Q44 12 44 18V40V14Q44 8 50 8Q56 8 56 14V40V16Q56 10 62 10Q68 10 68 16V42V24Q68 18 74 18Q80 18 80 24V60Q80 76 70 84V94Z" fill="${c}"/><rect x="28" y="82" width="46" height="12" rx="3" fill="${c2}"/>`;
+const txt = (x, y, s, t, c) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" fill="${c || K}" ${W}>${t}</text>`;
+
+/* key: [название, рисунок 100×100, крупный предмет?] */
+const T = {
+stetho:['фонендоскоп',`<path d="M30 12v28a20 20 0 0 0 40 0V12" fill="none" stroke="#5a6b8c" stroke-width="6"/><path d="M50 60v10a16 16 0 0 0 16 16" fill="none" stroke="#5a6b8c" stroke-width="6"/><circle cx="74" cy="84" r="12" fill="#c7d0e0"/><circle cx="74" cy="84" r="5" fill="#8f9bb3"/><circle cx="30" cy="10" r="5" fill="${K}"/><circle cx="70" cy="10" r="5" fill="${K}"/>`],
+thermo:['термометр',`<rect x="41" y="6" width="18" height="70" rx="9" fill="#fff"/><rect x="47" y="34" width="6" height="44" fill="#e5484d" ${W}/><circle cx="50" cy="80" r="13" fill="#e5484d"/><path d="M59 20h-7M59 30h-7M59 40h-7M59 50h-7M59 60h-7" fill="none" stroke-width="2"/>`],
+tonometer:['тонометр',`<rect x="8" y="26" width="48" height="34" rx="9" fill="#5b8def"/><path d="M14 36h36M14 48h36" fill="none" stroke="#3a62c4" stroke-width="2"/><circle cx="76" cy="34" r="17" fill="#fff"/><path d="M76 34l9-8" fill="none"/><circle cx="76" cy="34" r="2" fill="${K}"/><path d="M32 60q0 22 22 22q14 0 20-6" fill="none" stroke="#5a6b8c" stroke-width="4"/><ellipse cx="80" cy="80" rx="10" ry="13" fill="${K}"/>`],
+babyscale:['весы для малышей',`<path d="M10 48q40 26 80 0z" fill="#9be7f5"/><rect x="20" y="60" width="60" height="28" rx="6" fill="#fff"/><rect x="36" y="66" width="28" height="13" rx="3" fill="#9be7a0"/>${txt(50,77,10,'3,5')}`,1],
+dentMirror:['стоматологическое зеркало',`<g transform="rotate(-30 50 50)"><rect x="47" y="34" width="6" height="62" rx="3" fill="#c7d0e0"/><circle cx="50" cy="20" r="15" fill="#bfe8ff"/><circle cx="45" cy="15" r="4" fill="#fff" ${W}/></g>`],
+drill:['бормашина',`<path d="M26 92L58 30L72 36L44 94Z" fill="#e8edf5"/><path d="M58 30L68 12L78 17L72 36Z" fill="#8f9bb3"/><path d="M72 14l6-10" fill="none"/><path d="M34 80l22 10" fill="none" stroke="#5b8def" stroke-width="4"/>`],
+tooth:['модель зуба',`<path d="M26 22q24-14 48 0q10 16 0 34q-4 30-10 34q-6 2-8-20q-4-8-8 0q-2 22-8 20q-6-4-10-34q-10-18-4-34z" fill="#fff"/><path d="M36 26q6-4 12 0" fill="none" stroke="#bfe8ff" stroke-width="4"/>`],
+scalpel:['скальпель',`<g transform="rotate(-40 50 50)"><rect x="45" y="44" width="10" height="52" rx="3" fill="#8f9bb3"/><path d="M45 44V16Q55 4 55 24V44Z" fill="#e8edf5"/></g>`],
+gloves:['медицинские перчатки',glove('#9be7f5','#7fd1e6')],
+maskMed:['медицинская маска',`<path d="M22 32h56q4 24-6 34q-22 10-44 0q-10-10-6-34z" fill="#9be7f5"/><path d="M28 42h44M28 52h44" fill="none" stroke-width="2"/><path d="M22 34q-14 2-12 14q2 10 14 8M78 34q14 2 12 14q-2 10-14 8" fill="none"/>`],
+syringe:['шприц',`<g transform="rotate(-45 50 50)"><rect x="40" y="30" width="20" height="44" rx="3" fill="#e8f7ff"/><rect x="43" y="48" width="14" height="24" fill="#9be7f5" ${W}/><path d="M50 74v22" fill="none" stroke-width="2"/><path d="M50 30V12M38 12h24M34 30h32" fill="none"/></g>`],
+bandage:['бинт',`<path d="M60 74q18 2 30 16H56z" fill="#fff"/><rect x="16" y="30" width="48" height="44" rx="6" fill="#fff"/><ellipse cx="64" cy="52" rx="10" ry="22" fill="#f2f5fa"/><ellipse cx="64" cy="52" rx="4" ry="8" fill="#c7d0e0"/>`],
+cat:['кошка (пациент)',`<path d="M68 84q26 0 20-26" fill="none" stroke="${K}" stroke-width="9"/><path d="M68 84q26 0 20-26" fill="none" stroke="#f0a050" stroke-width="5"/><ellipse cx="48" cy="70" rx="24" ry="22" fill="#f0a050"/><circle cx="48" cy="38" r="18" fill="#f0a050"/><path d="M34 28l-4-18l14 10zM62 28l4-18l-14 10z" fill="#f0a050"/><circle cx="42" cy="36" r="2.5" fill="${K}"/><circle cx="54" cy="36" r="2.5" fill="${K}"/><path d="M45 43q3 3 6 0M30 42h-12M66 42h12" fill="none" stroke-width="2"/><path d="M40 60q8 4 16 0" fill="none" stroke="#c97a30" stroke-width="3"/>`,1],
+pills:['таблетки',`<rect x="10" y="18" width="58" height="46" rx="8" fill="#e8edf5"/><circle cx="24" cy="32" r="6" fill="#fff"/><circle cx="40" cy="32" r="6" fill="#fff"/><circle cx="56" cy="32" r="6" fill="#fff"/><circle cx="24" cy="50" r="6" fill="#fff"/><circle cx="40" cy="50" r="6" fill="#fff"/><circle cx="56" cy="50" r="6" fill="#fff"/><g transform="rotate(-30 70 74)"><rect x="52" y="64" width="38" height="18" rx="9" fill="#ff6b6b"/><path d="M71 64v18" fill="none"/><rect x="71" y="64" width="19" height="18" rx="9" fill="#fff"/></g>`],
+bottleMed:['пузырёк с лекарством',`<rect x="28" y="30" width="44" height="62" rx="8" fill="#ffb15c"/><rect x="34" y="12" width="32" height="18" rx="3" fill="#fff"/><rect x="34" y="46" width="32" height="28" rx="3" fill="#fff"/><path d="M50 52v16M42 60h16" stroke="#e5484d" stroke-width="4" fill="none"/>`],
+mortar:['ступка с пестиком',`<g transform="rotate(28 60 30)"><rect x="54" y="2" width="13" height="50" rx="6" fill="#8f9bb3"/></g><path d="M16 46h68q-4 36-34 38q-30-2-34-38z" fill="#e8edf5"/><rect x="34" y="84" width="32" height="8" rx="3" fill="#c7d0e0"/>`],
+eyeChart:['таблица для проверки зрения',`<rect x="18" y="6" width="64" height="88" rx="4" fill="#fff"/>${txt(50,32,22,'Ш Б')}${txt(50,52,15,'М Н К')}${txt(50,68,11,'Ы М Б Ш')}${txt(50,82,8,'Б Ы Н К М')}`,1],
+glasses:['очки',`<path d="M46 50q4-6 8 0M14 48L4 36M86 48l10-12" fill="none"/><circle cx="30" cy="52" r="17" fill="#bfe8ff"/><circle cx="70" cy="52" r="17" fill="#bfe8ff"/><path d="M22 46q4-6 10-4M62 46q4-6 10-4" fill="none" stroke="#fff" stroke-width="3"/>`],
+eyeDrops:['глазные капли',`<path d="M34 46h30v40q0 6-6 6H40q-6 0-6-6z" fill="#bfe8ff"/><path d="M40 46l4-14h10l4 14z" fill="#fff"/><path d="M47 32l2-20l2 20z" fill="#fff"/><path d="M74 22q7 9 0 14q-7-5 0-14z" fill="#5bc0eb"/><rect x="38" y="58" width="22" height="16" rx="2" fill="#fff"/>`],
+book:['учебник',`<path d="M10 26q22-8 40 4v58q-18-12-40-4z" fill="#ff8a3d"/><path d="M90 26q-22-8-40 4v58q18-12 40-4z" fill="#ffb15c"/><path d="M18 38q12-4 24 2M18 50q12-4 24 2M18 62q12-4 24 2M58 40q12-6 24-2M58 52q12-6 24-2M58 64q12-6 24-2" fill="none" stroke-width="2"/>`],
+chalkboard:['школьная доска',`<path d="M28 70l-8 24M72 70l8 24" fill="none" stroke="#a8693a" stroke-width="6"/><rect x="6" y="12" width="88" height="60" rx="4" fill="#2f6b4f" stroke="#a8693a" stroke-width="6"/><path d="M18 30h20M18 42h30M18 54h16M60 30l8 14l14-20" fill="none" stroke="#fff" stroke-width="3"/>`,1],
+pointer:['указка',`<path d="M10 90L82 18" stroke="${K}" stroke-width="11" fill="none"/><path d="M10 90L82 18" stroke="#c98a4b" stroke-width="6" fill="none"/><path d="M78 22L90 10" stroke="#e5484d" stroke-width="7" fill="none"/>`],
+blocks:['кубики',`<rect x="8" y="52" width="40" height="40" rx="5" fill="#ff6b6b"/><rect x="52" y="52" width="40" height="40" rx="5" fill="#5b8def"/><rect x="30" y="10" width="40" height="40" rx="5" fill="#ffc727"/>${txt(28,82,26,'А','#fff')}${txt(72,82,26,'Б','#fff')}${txt(50,40,26,'В','#fff')}`],
+ball:['мяч',`<circle cx="50" cy="50" r="40" fill="#ff6b6b"/><path d="M12 44q38-22 76 0" fill="none" stroke="#fff" stroke-width="9"/><path d="M14 64q36 16 72 0" fill="none" stroke="#ffc727" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none"/>`],
+pyramid:['пирамидка',`<rect x="46" y="6" width="8" height="80" rx="3" fill="#c98a4b"/><ellipse cx="50" cy="84" rx="34" ry="10" fill="#ff6b6b"/><ellipse cx="50" cy="68" rx="28" ry="9" fill="#ffc727"/><ellipse cx="50" cy="54" rx="22" ry="8" fill="#4fd17a"/><ellipse cx="50" cy="41" rx="16" ry="7" fill="#5b8def"/><circle cx="50" cy="22" r="10" fill="#b57edc"/><rect x="14" y="88" width="72" height="6" rx="3" fill="#a8693a"/>`],
+booksStack:['стопка книг',`<rect x="12" y="68" width="76" height="20" rx="3" fill="#5b8def"/><rect x="18" y="48" width="66" height="20" rx="3" fill="#ff8a3d"/><rect x="10" y="28" width="70" height="20" rx="3" fill="#4fb36b"/><rect x="22" y="10" width="58" height="18" rx="3" fill="#e5484d"/><path d="M76 70v16M72 50v16M70 30v16M70 12v14" fill="none" stroke="#fff" stroke-width="3"/>`],
+card:['читательский формуляр',`<rect x="18" y="10" width="64" height="82" rx="5" fill="#fff"/><rect x="18" y="10" width="64" height="18" rx="5" fill="#ffc727"/>${txt(50,24,10,'ФОРМУЛЯР')}<path d="M28 40h44M28 52h44M28 64h44M28 76h30" fill="none" stroke-width="2"/>`],
+stamp:['штамп библиотеки',`<rect x="40" y="10" width="20" height="30" rx="10" fill="#c25e1f"/><rect x="32" y="40" width="36" height="12" rx="3" fill="#8f9bb3"/><rect x="26" y="52" width="48" height="12" rx="3" fill="${K}"/><ellipse cx="50" cy="84" rx="32" ry="8" fill="none" stroke="#5b8def" stroke-width="4"/>`],
+microscope:['микроскоп',`<rect x="18" y="82" width="62" height="12" rx="4" fill="${K}"/><path d="M62 82q14-20 0-46" fill="none" stroke="${K}" stroke-width="10"/><rect x="28" y="58" width="44" height="7" rx="2" fill="#8f9bb3"/><g transform="rotate(-25 46 30)"><rect x="38" y="8" width="16" height="46" rx="4" fill="#5b8def"/><rect x="36" y="4" width="20" height="8" rx="2" fill="${K}"/></g>`,1],
+flask:['колба',`<path d="M38 10h24M43 10v28L20 82q-3 8 6 8h48q9 0 6-8L57 38V10" fill="#e8f7ff"/><path d="M30 64h40l10 18q2 6-4 6H24q-6 0-4-6z" fill="#4fd1a5" ${W}/><circle cx="44" cy="76" r="3" fill="#fff" ${W}/><circle cx="56" cy="70" r="2" fill="#fff" ${W}/><path d="M43 10v28L20 82q-3 8 6 8h48q9 0 6-8L57 38V10" fill="none"/>`],
+notebook:['блокнот для записей',`<rect x="18" y="12" width="64" height="80" rx="6" fill="#ffe28a"/><path d="M30 34h40M30 46h40M30 58h40M30 70h26" fill="none" stroke-width="2"/><path d="M26 6v12M40 6v12M54 6v12M68 6v12" fill="none" stroke="#8f9bb3" stroke-width="4"/>`],
+shovel:['лопата',`<path d="M38 8h24" fill="none" stroke-width="6"/><rect x="46" y="8" width="8" height="52" rx="3" fill="#c98a4b"/><path d="M30 56h40v16q0 18-20 24q-20-6-20-24z" fill="#8f9bb3"/>`],
+artBrush:['кисть',`<g transform="rotate(-40 50 50)"><rect x="45" y="36" width="10" height="60" rx="5" fill="#e5484d"/><rect x="44" y="26" width="12" height="12" fill="#c7d0e0"/><path d="M44 26q6-26 12 0z" fill="#3b78c3"/></g>`],
+amphora:['древний кувшин',`<path d="M32 26q-14 4-8 22M68 26q14 4 8 22" fill="none" stroke-width="5"/><path d="M40 8h20v10q14 8 14 32q0 26-24 42q-24-16-24-42q0-24 14-32z" fill="#d9844a"/><path d="M28 46h44" fill="none" stroke="${K}" stroke-width="5"/><path d="M36 60l6 6 6-6 6 6 6-6" fill="none" stroke="${K}" stroke-width="2"/><path d="M50 72l-10 14" fill="none" stroke="#fff" stroke-width="2"/>`],
+palette:['палитра',`<path d="M50 10q40 0 42 34q2 22-20 22q-10 0-10 10q0 14-16 14Q8 90 8 50Q8 10 50 10z" fill="#e8c48a"/><circle cx="30" cy="34" r="7" fill="#e5484d"/><circle cx="50" cy="24" r="7" fill="#ffc727"/><circle cx="70" cy="30" r="7" fill="#3b78c3"/><circle cx="24" cy="56" r="7" fill="#4fb36b"/><ellipse cx="46" cy="66" rx="7" ry="6" fill="#fff"/>`],
+easel:['мольберт',`<path d="M50 6v14M26 94l14-30M74 94L60 64M50 64v30" fill="none" stroke="#a8693a" stroke-width="6"/><rect x="18" y="16" width="64" height="50" rx="2" fill="#fff"/><path d="M22 60l18-22 12 12 10-8 16 18z" fill="#4fb36b"/><circle cx="66" cy="30" r="7" fill="#ffc727"/><rect x="12" y="62" width="76" height="6" rx="2" fill="#a8693a"/>`,1],
+violin:['скрипка',`<rect x="45" y="4" width="10" height="40" rx="3" fill="${K}"/><path d="M38 40q-14-2-14 14q0 8 6 10q-8 4-8 14q0 16 28 16q28 0 28-16q0-10-8-14q6-2 6-10q0-16-14-14q-6 4-12 4q-6 0-12-4z" fill="#c25e1f"/><path d="M42 62q-4 6 0 12M58 62q4 6 0 12" fill="none" stroke-width="2"/><path d="M48 20v62M52 20v62" fill="none" stroke="#ffe28a" stroke-width="1.5"/><rect x="40" y="82" width="20" height="5" rx="2" fill="${K}"/>`],
+guitar:['гитара',`<g transform="rotate(30 50 50)"><rect x="45" y="2" width="10" height="44" rx="3" fill="#7a4a2a"/><path d="M50 40c-16 0-20 10-16 18c-14 4-14 34 16 34c30 0 30-30 16-34c4-8 0-18-16-18z" fill="#e89a3c"/><circle cx="50" cy="62" r="7" fill="${K}"/><rect x="42" y="78" width="16" height="4" fill="${K}"/></g>`],
+notes:['ноты',`<path d="M34 76V24L80 14v52" fill="none" stroke-width="5"/><path d="M34 30L80 20" stroke-width="9" fill="none"/><ellipse cx="25" cy="77" rx="11" ry="9" fill="${K}"/><ellipse cx="71" cy="67" rx="11" ry="9" fill="${K}"/>`],
+baton:['дирижёрская палочка',`<path d="M24 82L86 14" stroke="${K}" stroke-width="6" fill="none"/><path d="M24 82L86 14" stroke="#fff" stroke-width="3" fill="none"/><g transform="rotate(-48 24 82)"><rect x="10" y="74" width="24" height="16" rx="8" fill="#c98a4b"/></g>`],
+musicStand:['пюпитр',`<path d="M50 58v34M34 94l16-8 16 8" fill="none" stroke-width="5"/><path d="M14 16h72l-8 44H22z" fill="#5a6b8c"/><rect x="24" y="22" width="52" height="32" fill="#fff"/><path d="M28 30h44M28 38h44M28 46h44" fill="none" stroke-width="1.5"/><circle cx="40" cy="38" r="3" fill="${K}"/><circle cx="58" cy="34" r="3" fill="${K}"/>`,1],
+masks:['театральные маски',`<path d="M8 20q24-10 46 0q2 34-23 44Q6 54 8 20z" fill="#ffc727"/><path d="M18 30l8 3M36 33l8-3M20 44q11 10 22 0" fill="none" stroke-width="3"/><path d="M46 38q24-10 46 0q2 34-23 44Q44 72 46 38z" fill="#5b8def"/><path d="M56 50l8-3M76 47l8 3M60 66q9-8 18 0" fill="none" stroke-width="3"/>`],
+crown:['корона (реквизит)',`<path d="M12 74L8 30l22 18 20-30 20 30 22-18-4 44z" fill="#ffc727"/><rect x="12" y="74" width="76" height="14" rx="3" fill="#f5a300"/><circle cx="50" cy="56" r="6" fill="#e5484d"/><circle cx="28" cy="62" r="4" fill="#3b78c3"/><circle cx="72" cy="62" r="4" fill="#3b78c3"/>`],
+scroll:['текст роли',`<rect x="20" y="16" width="60" height="68" fill="#fff6dc"/><rect x="14" y="8" width="72" height="12" rx="6" fill="#e8c48a"/><rect x="14" y="80" width="72" height="12" rx="6" fill="#e8c48a"/><path d="M30 34h40M30 46h40M30 58h40M30 70h24" fill="none" stroke-width="2"/>`],
+quill:['перо',`<path d="M84 8Q40 16 26 70l8 4Q60 30 84 8z" fill="#fff"/><path d="M84 8Q54 30 30 72" fill="none" stroke-width="2"/><path d="M26 70l-8 22 14-18z" fill="#8f9bb3"/>`],
+inkpot:['чернильница',`<path d="M24 52h52v34q0 6-6 6H30q-6 0-6-6z" fill="#3b4a8a"/><rect x="36" y="38" width="28" height="14" rx="3" fill="${K}"/><path d="M30 66h40" fill="none" stroke="#7a8ad8" stroke-width="4"/>`],
+manuscript:['рукопись',`<rect x="26" y="14" width="58" height="76" rx="3" fill="#e8edf5"/><rect x="16" y="8" width="58" height="76" rx="3" fill="#fff"/><path d="M26 24h38M26 34h38M26 44h38M26 54h30M26 64h38M26 74h20" fill="none" stroke="#5a6b8c" stroke-width="2"/>`],
+camera:['фотоаппарат',`<path d="M34 26l6-10h20l6 10z" fill="#5a6b8c"/><rect x="8" y="26" width="84" height="58" rx="10" fill="#3a3f4a"/><circle cx="50" cy="55" r="22" fill="#8f9bb3"/><circle cx="50" cy="55" r="13" fill="#1f2a44"/><circle cx="45" cy="50" r="4" fill="#bfe8ff" ${W}/><rect x="70" y="32" width="14" height="8" rx="2" fill="#ffc727"/>`],
+tripod:['штатив',`<rect x="32" y="8" width="36" height="14" rx="3" fill="#3a3f4a"/><path d="M50 22v20M50 42L22 94M50 42L78 94M50 42v52" fill="none" stroke="#5a6b8c" stroke-width="6"/><circle cx="50" cy="42" r="6" fill="${K}"/>`],
+flash:['фотовспышка',`<rect x="30" y="50" width="40" height="40" rx="6" fill="#3a3f4a"/><rect x="22" y="16" width="56" height="34" rx="6" fill="#5a6b8c"/><rect x="28" y="22" width="44" height="22" rx="3" fill="#fff6c2"/><path d="M52 24l-8 10h8l-6 10" fill="none" stroke="#f5a300" stroke-width="3"/>`],
+flagGuide:['флажок экскурсовода',`<rect x="28" y="8" width="6" height="86" rx="3" fill="#8f9bb3"/><path d="M34 10h52l-12 16 12 16H34z" fill="#ff6b6b"/><circle cx="50" cy="26" r="6" fill="#fff"/>`],
+map:['карта',`<path d="M8 22l26-8 32 10 26-8v62l-26 8-32-10-26 8z" fill="#bfe8c9"/><path d="M34 14v62M66 24v62" fill="none" stroke-width="2"/><path d="M18 64q16-24 30-6t28-26" fill="none" stroke="#e5484d" stroke-width="3" stroke-dasharray="4 4"/><path d="M70 26l8 8M78 26l-8 8" fill="none" stroke="#e5484d" stroke-width="3"/>`],
+microphone:['микрофон',`<g transform="rotate(-30 50 50)"><rect x="43" y="44" width="14" height="50" rx="5" fill="${K}"/><rect x="38" y="40" width="24" height="10" rx="3" fill="#e5484d"/><circle cx="50" cy="24" r="20" fill="#c7d0e0"/><path d="M36 18h28M34 28h32M42 10v28M58 10v28" fill="none" stroke="#8f9bb3" stroke-width="2"/></g>`],
+pointe:['пуанты',`<path d="M14 64q0-18 22-22l40-6q12 0 12 12q0 12-12 16L30 80q-16 2-16-16z" fill="#ffc2d6"/><path d="M30 46q14 6 30-6" fill="none" stroke="#ff8fb1" stroke-width="3"/><path d="M40 44q-6-24 4-36M48 42q8-20 22-28" fill="none" stroke="#ff8fb1" stroke-width="4"/>`],
+mirror:['зеркало в танцевальном зале',`<rect x="22" y="6" width="56" height="78" rx="28" fill="#c98a4b"/><rect x="28" y="12" width="44" height="66" rx="22" fill="#bfe8ff"/><path d="M38 30l14-10M38 44l22-16" fill="none" stroke="#fff" stroke-width="4"/><path d="M36 84l-6 10M64 84l6 10" fill="none" stroke-width="5"/>`],
+chisel:['стамеска',`<g transform="rotate(-40 50 50)"><rect x="42" y="50" width="16" height="44" rx="6" fill="#c98a4b"/><rect x="44" y="44" width="12" height="8" fill="#5a6b8c"/><path d="M45 44V12h10v32z" fill="#c7d0e0"/><path d="M45 12l10-4" fill="none"/></g>`],
+mallet:['киянка',`<g transform="rotate(30 50 50)"><rect x="45" y="40" width="10" height="56" rx="4" fill="#c98a4b"/><rect x="24" y="12" width="52" height="30" rx="8" fill="#a8693a"/><path d="M30 20v18M70 20v18" fill="none" stroke="#7a4a2a" stroke-width="2"/></g>`],
+bust:['скульптура',`<rect x="26" y="78" width="48" height="16" rx="2" fill="#c7d0e0"/><path d="M20 78q4-26 30-26t30 26z" fill="#e8edf5"/><rect x="42" y="42" width="16" height="14" fill="#e8edf5"/><ellipse cx="50" cy="30" rx="18" ry="22" fill="#f2f5fa"/><path d="M34 22q2-16 16-16t16 16q-8-6-16-6t-16 6z" fill="#dfe5ee"/><path d="M44 30h3M54 30h3M46 42q4 3 8 0" fill="none" stroke-width="2"/>`,1],
+movieCamera:['кинокамера',`<circle cx="30" cy="22" r="16" fill="#3a3f4a"/><circle cx="62" cy="22" r="16" fill="#3a3f4a"/><circle cx="30" cy="22" r="5" fill="#8f9bb3"/><circle cx="62" cy="22" r="5" fill="#8f9bb3"/><rect x="12" y="40" width="64" height="40" rx="6" fill="#5a6b8c"/><path d="M76 52l18-10v36l-18-10z" fill="#3a3f4a"/><circle cx="24" cy="60" r="5" fill="#e5484d"/><path d="M36 80l-10 14M52 80l10 14" fill="none" stroke-width="5"/>`,1],
+clapper:['хлопушка',`<rect x="10" y="40" width="80" height="50" rx="3" fill="#3a3f4a"/><path d="M10 40l76-24 4 12-76 24z" fill="#fff"/><path d="M22 36l10 10M40 30l10 10M58 24l10 10M76 18l10 10" fill="none" stroke="${K}" stroke-width="6"/><path d="M18 58h64M18 74h64" fill="none" stroke="#fff" stroke-width="2"/>`],
+hose:['пожарный рукав',`<circle cx="42" cy="54" r="34" fill="#e5484d"/><circle cx="42" cy="54" r="24" fill="none" stroke="#b8323a" stroke-width="3"/><circle cx="42" cy="54" r="14" fill="none" stroke="#b8323a" stroke-width="3"/><circle cx="42" cy="54" r="6" fill="#b8323a"/><path d="M72 40l20-20" stroke="${K}" stroke-width="12" fill="none"/><path d="M72 40l20-20" stroke="#ffc727" stroke-width="7" fill="none"/>`],
+extinguisher:['огнетушитель',`<rect x="30" y="30" width="40" height="64" rx="12" fill="#e5484d"/><rect x="36" y="50" width="28" height="22" rx="3" fill="#fff"/><path d="M40 61h20" fill="none" stroke="#e5484d" stroke-width="4"/><rect x="42" y="18" width="16" height="14" fill="${K}"/><path d="M40 16h30M58 22q20 2 26 20l6 8" fill="none" stroke-width="5"/>`],
+axe:['топор',`<g transform="rotate(-30 50 50)"><rect x="45" y="20" width="10" height="76" rx="4" fill="#c98a4b"/><path d="M40 12h20v20q20-4 30 12q-24 8-30 0v4H40z" fill="#8f9bb3"/><path d="M60 32q14-2 26 10" fill="none" stroke="#fff" stroke-width="2"/></g>`],
+handcuffs:['наручники',`<circle cx="28" cy="60" r="18" fill="none" stroke="#8f9bb3" stroke-width="7"/><circle cx="72" cy="60" r="18" fill="none" stroke="#8f9bb3" stroke-width="7"/><path d="M44 50q6-12 12 0" fill="none" stroke-width="4"/><rect x="20" y="36" width="16" height="10" rx="3" fill="#5a6b8c"/><rect x="64" y="36" width="16" height="10" rx="3" fill="#5a6b8c"/>`],
+radio:['рация',`<rect x="66" y="4" width="6" height="26" rx="3" fill="${K}"/><rect x="28" y="26" width="48" height="68" rx="8" fill="#3a3f4a"/><rect x="34" y="34" width="36" height="16" rx="2" fill="#9be7a0"/><path d="M36 60h32M36 68h32M36 76h32" fill="none" stroke="#8f9bb3" stroke-width="3"/><circle cx="40" cy="86" r="3" fill="#e5484d"/>`],
+badgeT:['служебный жетон',`<path d="M50 6l36 12v30q0 30-36 46Q14 78 14 48V18z" fill="#2f4a7a"/><path d="M50 22l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#ffc727"/>`],
+jezl:['жезл',`<g transform="rotate(-35 50 50)"><rect x="42" y="4" width="16" height="92" rx="6" fill="#fff"/><path d="M42 16h16v12H42zM42 40h16v12H42zM42 64h16v12H42z" fill="${K}" ${W}/><rect x="42" y="4" width="16" height="92" rx="6" fill="none"/></g>`],
+whistle:['свисток',`<path d="M40 52q-6-34 34-34h16v22H74q8 8 0 22Q62 82 46 72" fill="#c7d0e0"/><circle cx="46" cy="58" r="20" fill="#c7d0e0"/><circle cx="46" cy="58" r="7" fill="#8f9bb3"/><path d="M26 58Q8 52 12 30" fill="none" stroke="#e5484d" stroke-width="4"/>`],
+speedRadar:['радар для измерения скорости',`<rect x="14" y="26" width="64" height="30" rx="8" fill="#3a3f4a"/><rect x="76" y="30" width="14" height="22" rx="3" fill="#8f9bb3"/><rect x="22" y="32" width="30" height="16" rx="2" fill="#9be7a0"/>${txt(37,45,12,'60')}<path d="M40 56l-6 34h18l4-34" fill="#3a3f4a"/>`],
+lifebuoy:['спасательный круг',`<circle cx="50" cy="50" r="40" fill="#fff"/><path d="M50 10a40 40 0 0 1 40 40H70a20 20 0 0 0-20-20zM50 90a40 40 0 0 1-40-40h20a20 20 0 0 0 20 20z" fill="#e5484d"/><circle cx="50" cy="50" r="20" fill="#bfe8ff"/><circle cx="50" cy="50" r="40" fill="none"/>`],
+rope:['верёвка',`<ellipse cx="50" cy="56" rx="38" ry="30" fill="#e0b46a"/><ellipse cx="50" cy="56" rx="26" ry="20" fill="none" stroke="#a8793a" stroke-width="4"/><ellipse cx="50" cy="56" rx="14" ry="10" fill="#c99a52"/><path d="M80 70q14 14 4 24" fill="none" stroke="#a8793a" stroke-width="6"/>`],
+firstAid:['аптечка',`<rect x="10" y="28" width="80" height="60" rx="8" fill="#ff8a3d"/><path d="M38 28v-10h24v10" fill="none" stroke-width="5"/><rect x="42" y="40" width="16" height="36" fill="#fff"/><rect x="32" y="50" width="36" height="16" fill="#fff"/>`],
+binoculars:['бинокль',`<rect x="14" y="30" width="28" height="56" rx="10" fill="#3a3f4a"/><rect x="58" y="30" width="28" height="56" rx="10" fill="#3a3f4a"/><rect x="40" y="40" width="20" height="16" fill="#5a6b8c"/><circle cx="28" cy="80" r="10" fill="#5bc0eb"/><circle cx="72" cy="80" r="10" fill="#5bc0eb"/><rect x="18" y="16" width="20" height="16" rx="3" fill="#5a6b8c"/><rect x="62" y="16" width="20" height="16" rx="3" fill="#5a6b8c"/>`],
+compass:['компас',`<circle cx="50" cy="52" r="38" fill="#c7d0e0"/><circle cx="50" cy="52" r="30" fill="#fff"/><path d="M50 26l8 26H42z" fill="#e5484d"/><path d="M50 78l8-26H42z" fill="#3b78c3"/>${txt(50,20,12,'С')}<rect x="44" y="6" width="12" height="8" rx="3" fill="#8f9bb3"/>`],
+dog:['служебная собака',`<path d="M74 52q20-14 14-30" fill="none" stroke="${K}" stroke-width="9"/><path d="M74 52q20-14 14-30" fill="none" stroke="#a8693a" stroke-width="5"/><path d="M22 58q0-14 16-14h30q14 0 14 16v10H22z" fill="#a8693a"/><rect x="26" y="66" width="10" height="26" rx="4" fill="#a8693a"/><rect x="64" y="66" width="10" height="26" rx="4" fill="#a8693a"/><circle cx="26" cy="36" r="16" fill="#a8693a"/><path d="M6 40q0-8 10-8h4v12H12q-6 0-6-4z" fill="#7a4a2a"/><path d="M26 22q12 0 10 22l-8-4z" fill="#5a3418"/><circle cx="22" cy="32" r="2.5" fill="${K}"/><circle cx="7" cy="38" r="3" fill="${K}"/><path d="M28 50h20" fill="none" stroke="#e5484d" stroke-width="5"/>`,1],
+leash:['поводок',`<path d="M24 28q-14-18 4-22q14-2 10 22" fill="none" stroke="#e5484d" stroke-width="7"/><path d="M32 28q20 30 40 50" fill="none" stroke="#e5484d" stroke-width="7"/><rect x="66" y="74" width="16" height="16" rx="4" fill="#c7d0e0"/>`],
+bowl:['миска',`<path d="M12 56h76l-8 30H20z" fill="#3b78c3"/><ellipse cx="50" cy="56" rx="38" ry="8" fill="#5b8def"/><path d="M30 50q4-12 12-6M54 46q6-10 14-4" fill="none" stroke="#a8693a" stroke-width="7"/>`],
+divingMask:['маска для подводных работ',`<path d="M10 40q40-18 80 0" fill="none" stroke="${K}" stroke-width="7"/><rect x="14" y="34" width="72" height="40" rx="16" fill="#ffc727"/><rect x="22" y="40" width="26" height="28" rx="10" fill="#bfe8ff"/><rect x="52" y="40" width="26" height="28" rx="10" fill="#bfe8ff"/><path d="M80 32V8" fill="none" stroke="#3b78c3" stroke-width="7"/>`],
+flippers:['ласты',`<path d="M16 20q14-10 22 0l8 64q-14 12-34 0z" fill="#3b78c3"/><path d="M58 20q14-10 22 0l12 64q-18 12-34 0z" fill="#3b78c3"/><path d="M20 74h22M62 74h24" fill="none" stroke="#bfe8ff" stroke-width="3"/>`],
+oxygenTank:['баллон с воздухом',`<rect x="30" y="20" width="40" height="74" rx="18" fill="#ffc727"/><rect x="44" y="8" width="12" height="14" fill="#8f9bb3"/><path d="M36 8h28" fill="none" stroke-width="5"/><rect x="30" y="50" width="40" height="10" fill="#3a3f4a"/>`],
+hammer:['молоток',`<g transform="rotate(-35 50 50)"><rect x="45" y="30" width="10" height="64" rx="4" fill="#c98a4b"/><rect x="24" y="12" width="52" height="22" rx="4" fill="#8f9bb3"/><rect x="24" y="12" width="52" height="8" rx="3" fill="#c7d0e0"/></g>`],
+trowel:['кельма',`<path d="M16 62L50 18l34 44-34 14z" fill="#c7d0e0"/><path d="M50 76v8" fill="none" stroke-width="4"/><rect x="43" y="82" width="14" height="14" rx="5" fill="#d9472b"/>`],
+level:['строительный уровень',`<rect x="6" y="36" width="88" height="26" rx="5" fill="#ffc727"/><rect x="36" y="41" width="28" height="16" rx="8" fill="#9be7a0"/><circle cx="50" cy="49" r="4" fill="#fff"/><path d="M18 36v8M82 36v8" fill="none"/>`],
+brick:['кирпичи',`<rect x="8" y="58" width="40" height="22" rx="2" fill="#c8553d"/><rect x="52" y="58" width="40" height="22" rx="2" fill="#c8553d"/><rect x="30" y="34" width="40" height="22" rx="2" fill="#d9674f"/><path d="M14 64h28M58 64h28M36 40h28" fill="none" stroke="#e98a73" stroke-width="2"/>`],
+bucket:['ведро с раствором',`<path d="M24 30q26-24 52 0" fill="none" stroke-width="4"/><path d="M18 36h64l-8 56H26z" fill="#8f9bb3"/><ellipse cx="50" cy="36" rx="32" ry="8" fill="#b8b2a6"/>`],
+roller:['валик',`<rect x="14" y="14" width="64" height="26" rx="12" fill="#3b78c3"/><path d="M78 27h8v24H50v14" fill="none" stroke-width="5"/><rect x="44" y="64" width="12" height="30" rx="5" fill="#e5484d"/>`],
+paintBrush:['малярная кисть',`<g transform="rotate(-30 50 50)"><rect x="42" y="56" width="16" height="40" rx="6" fill="#c98a4b"/><rect x="34" y="40" width="32" height="18" rx="2" fill="#c7d0e0"/><path d="M34 40V16q16-6 32 0v24z" fill="#ffc727"/><path d="M34 22q16-6 32 0" fill="none" stroke="#3b78c3" stroke-width="7"/></g>`],
+paintBucket:['банка с краской',`<rect x="18" y="34" width="64" height="58" rx="6" fill="#c7d0e0"/><ellipse cx="50" cy="34" rx="32" ry="8" fill="#3b78c3"/><path d="M30 36v18q0 6 4 6t4-6V40M62 36v26q0 6 4 6t4-6V38" fill="#3b78c3"/><rect x="26" y="66" width="48" height="16" rx="2" fill="#fff"/>`],
+spatula:['шпатель',`<path d="M14 46h72l-8 44H22z" fill="#c7d0e0"/><rect x="40" y="10" width="20" height="38" rx="6" fill="#3b78c3"/>`],
+float:['тёрка для штукатурки',`<rect x="8" y="56" width="84" height="18" rx="4" fill="#ffc727"/><rect x="8" y="70" width="84" height="8" rx="3" fill="#b8b2a6"/><path d="M28 56q0-30 22-30t22 30" fill="none" stroke="${K}" stroke-width="10"/><path d="M28 56q0-30 22-30t22 30" fill="none" stroke="#c98a4b" stroke-width="5"/>`],
+saw:['ножовка',`<path d="M30 30l64 28-8 14-62-20z" fill="#c7d0e0"/><path d="M24 52l6 6 4-4 6 6 4-4 6 6 4-4 6 6 4-4 6 6 4-4 6 6 4-4" fill="none" stroke-width="2"/><path d="M6 30q0-16 16-16h10l2 40H18Q6 54 6 30z" fill="#e5484d"/><rect x="14" y="26" width="10" height="16" rx="5" fill="#fff"/>`],
+log:['бревно',`<rect x="14" y="40" width="64" height="36" fill="#b5793d"/><ellipse cx="14" cy="58" rx="8" ry="18" fill="#a8693a"/><ellipse cx="78" cy="58" rx="12" ry="18" fill="#f0c58a"/><ellipse cx="78" cy="58" rx="6" ry="10" fill="none" stroke="#c98a4b" stroke-width="2"/><path d="M30 48h30M26 66h36" fill="none" stroke="#8a5a2b" stroke-width="2"/>`],
+rubanok:['рубанок',`<path d="M8 62h84v20H8z" fill="#c98a4b"/><path d="M20 62q0-24 22-24h16q12 0 16 24z" fill="#a8693a"/><circle cx="24" cy="50" r="8" fill="#e5484d"/><path d="M50 30l-6 52" stroke="${K}" stroke-width="7" fill="none"/><path d="M50 30l-6 52" stroke="#c7d0e0" stroke-width="3" fill="none"/>`],
+chair:['деревянный стул',`<rect x="26" y="10" width="44" height="40" rx="4" fill="#c98a4b"/><path d="M32 20h32M32 30h32M32 40h32" fill="none" stroke="#a8693a" stroke-width="3"/><rect x="20" y="50" width="58" height="12" rx="3" fill="#b5793d"/><path d="M26 62v32M72 62v32M30 80h38" fill="none" stroke="#a8693a" stroke-width="7"/>`,1],
+pliers:['плоскогубцы',`<path d="M42 50L32 92M58 50l10 42" fill="none" stroke="${K}" stroke-width="13"/><path d="M42 54l-9 36M58 54l9 36" fill="none" stroke="#e5484d" stroke-width="8"/><path d="M42 52L44 8h6v44zM58 52L56 8h-6v44z" fill="#8f9bb3"/><circle cx="50" cy="48" r="6" fill="#c7d0e0"/>`],
+screwdriver:['отвёртка',`<g transform="rotate(35 50 50)"><rect x="40" y="54" width="20" height="40" rx="8" fill="#ffc727"/><path d="M46 60v28M54 60v28" fill="none" stroke="#e5a400" stroke-width="2"/><rect x="47" y="8" width="6" height="48" fill="#c7d0e0"/><path d="M47 8l3-6 3 6" fill="#c7d0e0"/></g>`],
+bulb:['лампочка',`<path d="M50 6a28 28 0 0 0-16 51v13h32V57A28 28 0 0 0 50 6z" fill="#fff6a0"/><path d="M42 50l8-12 8 12" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="34" y="70" width="32" height="16" rx="3" fill="#8f9bb3"/><path d="M34 76h32M34 82h32" fill="none" stroke-width="2"/><rect x="42" y="86" width="16" height="8" rx="3" fill="${K}"/>`],
+pipeWrench:['газовый ключ',`<g transform="rotate(-40 50 50)"><rect x="43" y="38" width="14" height="58" rx="5" fill="#e5484d"/><path d="M36 8h28v12H50v8h14v12H36z" fill="#8f9bb3"/></g>`],
+plunger:['вантуз',`<rect x="45" y="6" width="10" height="56" rx="4" fill="#c98a4b"/><path d="M20 92q0-34 30-34t30 34z" fill="#e5484d"/>`],
+pipe:['труба с вентилем',`<path d="M10 60h50q14 0 14-14V10" fill="none" stroke="${K}" stroke-width="22"/><path d="M10 60h50q14 0 14-14V10" fill="none" stroke="#c7d0e0" stroke-width="16"/><rect x="30" y="44" width="10" height="32" rx="2" fill="#8f9bb3"/><circle cx="35" cy="34" r="10" fill="#e5484d"/>`],
+weldMask:['сварочная маска',`<path d="M16 24q34-22 68 0v46q-34 26-68 0z" fill="#3a3f4a"/><rect x="28" y="36" width="44" height="18" rx="3" fill="#4fd17a"/><path d="M34 46h32" fill="none" stroke="#9be7a0" stroke-width="3"/>`],
+electrode:['сварочный держатель с электродом',`<g transform="rotate(-35 50 50)"><rect x="42" y="48" width="16" height="44" rx="6" fill="#3a3f4a"/><rect x="40" y="38" width="20" height="12" rx="3" fill="#e5484d"/><rect x="48" y="8" width="4" height="32" fill="#8f9bb3"/></g><path d="M18 18l6 10M12 30l12 2M26 8l2 14" fill="none" stroke="#ffc727" stroke-width="4"/><circle cx="26" cy="26" r="6" fill="#fff6a0"/>`],
+gloveW:['защитные рукавицы',glove('#f28c38','#c96820')],
+file:['напильник',`<g transform="rotate(-40 50 50)"><rect x="44" y="60" width="12" height="36" rx="5" fill="#c98a4b"/><path d="M44 60V12l6-6 6 6v48z" fill="#8f9bb3"/><path d="M46 20h8M46 28h8M46 36h8M46 44h8M46 52h8" fill="none" stroke-width="2"/></g>`],
+vise:['тиски',`<rect x="10" y="72" width="80" height="18" rx="3" fill="#3b78c3"/><rect x="18" y="30" width="22" height="42" fill="#3b78c3"/><rect x="56" y="30" width="22" height="42" fill="#3b78c3"/><rect x="40" y="38" width="16" height="16" fill="#c7d0e0"/><path d="M78 50h16M94 38v24" fill="none" stroke-width="5"/>`],
+wrench:['гаечный ключ',`<g transform="rotate(-40 50 50)"><rect x="44" y="30" width="12" height="62" rx="5" fill="#8f9bb3"/><path d="M34 10q0 22 16 22t16-22l-8 0-2 10h-12l-2-10z" fill="#c7d0e0"/></g>`],
+crane:['подъёмный кран',`<path d="M30 94V18M42 94V18M30 30l12 10M42 40l-12 10M30 50l12 10M42 60l-12 10M30 70l12 10" fill="none" stroke="#f5a300" stroke-width="3"/><rect x="26" y="10" width="70" height="8" fill="#ffc727"/><rect x="4" y="10" width="22" height="12" fill="#5a6b8c"/><path d="M84 18v38" fill="none" stroke-width="2"/><rect x="76" y="56" width="16" height="12" fill="#e5484d"/><rect x="20" y="88" width="32" height="6" fill="${K}"/>`,1],
+hook:['крюк крана',`<path d="M50 6v30" fill="none" stroke-width="4"/><rect x="36" y="30" width="28" height="16" rx="3" fill="#ffc727"/><path d="M50 46v14q0 0 0 0a16 16 0 1 0 16 16" fill="none" stroke="${K}" stroke-width="10"/><path d="M50 46v14a16 16 0 1 0 16 16" fill="none" stroke="#8f9bb3" stroke-width="5"/>`],
+blueprint:['чертёж',`<rect x="10" y="14" width="74" height="74" rx="3" fill="#3b78c3"/><path d="M28 70V44l20-16 20 16v26zM40 70V56h16v14" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M20 80h56" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="80" y="10" width="12" height="80" rx="6" fill="#5b8def"/>`],
+dividers:['циркуль',`<circle cx="50" cy="14" r="8" fill="#c7d0e0"/><path d="M50 20L26 92M50 20l24 72" fill="none" stroke="#5a6b8c" stroke-width="6"/><path d="M38 56h24" fill="none" stroke-width="3"/><path d="M74 92l2 6" fill="none" stroke="#3b78c3" stroke-width="4"/>`],
+triangle:['угольник',`<path d="M10 90V10l80 80z" fill="#9be7f5" fill-opacity=".8"/><path d="M26 74V48l26 26z" fill="#fff"/><path d="M10 26h8M10 42h8M10 58h8M10 74h8M26 90v-8M42 90v-8M58 90v-8M74 90v-8" fill="none" stroke-width="2"/>`],
+gear:['шестерёнка',`<path d="M44 6h12l2 12 9 4 10-7 8 8-7 10 4 9 12 2v12l-12 2-4 9 7 10-8 8-10-7-9 4-2 12H44l-2-12-9-4-10 7-8-8 7-10-4-9-12-2V44l12-2 4-9-7-10 8-8 10 7 9-4z" fill="#8f9bb3"/><circle cx="50" cy="50" r="14" fill="#e8edf5"/>`],
+caliper:['штангенциркуль',`<rect x="8" y="22" width="86" height="12" fill="#c7d0e0"/><path d="M14 34v50l10-50z" fill="#8f9bb3"/><path d="M58 34v50l10-50z" fill="#8f9bb3"/><rect x="52" y="18" width="24" height="22" rx="3" fill="#8f9bb3"/><path d="M20 22v6M28 22v4M36 22v6M44 22v4M84 22v6" fill="none" stroke-width="2"/>`],
+tiles:['черепица',`<path d="M6 84l20-60h48l20 60z" fill="#c8553d"/><path d="M14 64h72M20 46h60M10 74h80M17 56h66" fill="none" stroke="#9a3b28" stroke-width="2.5"/><path d="M30 24l-12 60M50 24v60M70 24l12 60" fill="none" stroke="#9a3b28" stroke-width="2"/>`],
+ladder:['лестница',`<path d="M26 94L36 6M74 94L64 6" fill="none" stroke="#c98a4b" stroke-width="7"/><path d="M34 20h32M32 38h36M30 56h40M28 74h44" fill="none" stroke="#a8693a" stroke-width="5"/>`,1],
+cone:['дорожный конус',`<path d="M40 10h20l22 74H18z" fill="#ff7a1a"/><path d="M34 32h32l4 14H30zM28 58h44l4 12H24z" fill="#fff"/><rect x="10" y="82" width="80" height="10" rx="3" fill="#3a3f4a"/>`],
+roadSign:['дорожный знак «Дорожные работы»',`<rect x="47" y="58" width="6" height="36" fill="#8f9bb3"/><path d="M50 8l42 54H8z" fill="#fff" stroke="#e5484d" stroke-width="6"/><circle cx="46" cy="30" r="4" fill="${K}"/><path d="M46 36l-6 14 8 2M44 42l10 4M58 52q4-8 12 0z" fill="none" stroke-width="3"/>`],
+steering:['руль',`<circle cx="50" cy="50" r="38" fill="none" stroke="${K}" stroke-width="12"/><circle cx="50" cy="50" r="38" fill="none" stroke="#5a6b8c" stroke-width="7"/><circle cx="50" cy="50" r="12" fill="#3a3f4a"/><path d="M14 50h24M62 50h24M50 62v24" stroke="#3a3f4a" stroke-width="7" fill="none"/>`],
+car:['легковой автомобиль',`<path d="M8 62q0-12 12-14l12-18q4-6 12-6h18q8 0 12 6l10 18q8 2 8 14v14H8z" fill="#3b78c3"/><path d="M34 34h12v14H26zM52 34h12l8 14H52z" fill="#bfe8ff"/><circle cx="28" cy="78" r="11" fill="${K}"/><circle cx="72" cy="78" r="11" fill="${K}"/><circle cx="28" cy="78" r="4" fill="#c7d0e0"/><circle cx="72" cy="78" r="4" fill="#c7d0e0"/>`,1],
+key:['ключ зажигания',`<rect x="12" y="20" width="40" height="44" rx="14" fill="#3a3f4a"/><circle cx="32" cy="34" r="5" fill="#8f9bb3"/><path d="M52 42h36v8h-6v8h-8v-8h-6v8h-6v-8H52z" fill="#c7d0e0"/>`],
+bus:['автобус',`<rect x="8" y="16" width="84" height="64" rx="10" fill="#ffc727"/><rect x="14" y="24" width="20" height="22" rx="2" fill="#bfe8ff"/><rect x="40" y="24" width="20" height="22" rx="2" fill="#bfe8ff"/><rect x="66" y="24" width="20" height="22" rx="2" fill="#bfe8ff"/><path d="M8 58h84" fill="none" stroke="#f5a300" stroke-width="4"/><circle cx="26" cy="82" r="9" fill="${K}"/><circle cx="74" cy="82" r="9" fill="${K}"/>`,1],
+ticket:['билет',`<path d="M10 30h80v12a8 8 0 0 0 0 16v12H10V58a8 8 0 0 0 0-16z" fill="#ffe28a"/><path d="M66 30v40" fill="none" stroke-width="2" stroke-dasharray="4 4"/>${txt(38,56,14,'БИЛЕТ')}`],
+train:['поезд',`<rect x="18" y="10" width="64" height="70" rx="16" fill="#e5484d"/><rect x="26" y="20" width="48" height="24" rx="4" fill="#bfe8ff"/><circle cx="34" cy="62" r="6" fill="#fff6a0"/><circle cx="66" cy="62" r="6" fill="#fff6a0"/><path d="M26 80L14 94M74 80l12 14M10 94h80" fill="none" stroke-width="5"/>`,1],
+semaphore:['железнодорожный светофор',`<rect x="46" y="70" width="8" height="24" fill="#8f9bb3"/><rect x="30" y="6" width="40" height="66" rx="10" fill="#3a3f4a"/><circle cx="50" cy="20" r="8" fill="#e5484d"/><circle cx="50" cy="39" r="8" fill="#5a4a2a"/><circle cx="50" cy="58" r="8" fill="#2a5a3a"/>`],
+lantern:['сигнальный фонарь',`<path d="M36 20q14-16 28 0" fill="none" stroke-width="4"/><rect x="28" y="20" width="44" height="60" rx="6" fill="#5a6b8c"/><rect x="36" y="30" width="28" height="36" rx="4" fill="#fff6a0"/><rect x="24" y="80" width="52" height="10" rx="3" fill="#3a3f4a"/>`],
+airplane:['самолёт',`<path d="M8 50q0-8 12-8h56l16-22h6l-6 30q-4 8-14 8H20Q8 58 8 50z" fill="#fff"/><path d="M40 50l18-34h8L58 50zM44 58l14 28h8L58 58z" fill="#3b78c3"/><path d="M20 46h4M30 46h4M40 46h4" fill="none" stroke="#5bc0eb" stroke-width="4"/>`,1],
+headset:['наушники с микрофоном',`<path d="M18 56a32 32 0 0 1 64 0" fill="none" stroke="${K}" stroke-width="8"/><rect x="8" y="50" width="20" height="30" rx="8" fill="#3a3f4a"/><rect x="72" y="50" width="20" height="30" rx="8" fill="#3a3f4a"/><path d="M18 80q6 14 26 12" fill="none" stroke-width="4"/><circle cx="46" cy="92" r="5" fill="#e5484d"/>`],
+cupTea:['чашка с напитком',`<path d="M38 20q-6-8 0-14M52 20q-6-8 0-14" fill="none" stroke="#8f9bb3" stroke-width="3"/><path d="M20 30h52v28q0 22-26 22T20 58z" fill="#fff"/><path d="M72 38q16 0 14 14t-16 12" fill="none" stroke-width="5"/><ellipse cx="46" cy="32" rx="24" ry="4" fill="#c25e1f"/><ellipse cx="46" cy="88" rx="38" ry="7" fill="#e8edf5"/>`],
+lifeVest:['спасательный жилет',`<path d="M22 14h18q4 16 10 16t10-16h18l12 22v52q0 6-6 6H16q-6 0-6-6V36z" fill="#ffc727"/><path d="M50 32v62" fill="none" stroke-width="3"/><path d="M14 56h72M14 74h72" fill="none" stroke="#e5484d" stroke-width="5"/>`],
+anchor:['якорь',`<circle cx="50" cy="14" r="8" fill="none" stroke="${K}" stroke-width="6"/><path d="M50 22v70M32 36h36M14 62q4 30 36 30t36-30" fill="none" stroke="${K}" stroke-width="10"/><path d="M50 22v70M32 36h36M14 62q4 30 36 30t36-30" fill="none" stroke="#5a6b8c" stroke-width="5"/><path d="M8 66l6-10 8 8zM92 66l-6-10-8 8z" fill="#5a6b8c"/>`],
+helm:['штурвал',`<path d="M50 4v92M4 50h92M17 17l66 66M83 17L17 83" fill="none" stroke="${K}" stroke-width="9"/><path d="M50 4v92M4 50h92M17 17l66 66M83 17L17 83" fill="none" stroke="#c98a4b" stroke-width="5"/><circle cx="50" cy="50" r="32" fill="none" stroke="${K}" stroke-width="12"/><circle cx="50" cy="50" r="32" fill="none" stroke="#a8693a" stroke-width="7"/><circle cx="50" cy="50" r="10" fill="#ffc727"/>`],
+spyglass:['подзорная труба',`<g transform="rotate(-30 50 50)"><rect x="4" y="40" width="30" height="20" rx="3" fill="#a8693a"/><rect x="34" y="37" width="30" height="26" rx="3" fill="#ffc727"/><rect x="64" y="34" width="30" height="32" rx="3" fill="#a8693a"/><rect x="88" y="34" width="6" height="32" fill="#5bc0eb"/></g>`],
+jack:['домкрат',`<rect x="10" y="80" width="80" height="12" rx="3" fill="#e5484d"/><path d="M30 80l20-26-20-26M70 80L50 54l20-26" fill="none" stroke="#e5484d" stroke-width="7"/><rect x="26" y="18" width="48" height="10" rx="3" fill="#3a3f4a"/><path d="M50 54h40" fill="none" stroke="#8f9bb3" stroke-width="4"/>`],
+tire:['колесо',`<circle cx="50" cy="50" r="42" fill="#2e3340"/><circle cx="50" cy="50" r="22" fill="#c7d0e0"/><circle cx="50" cy="50" r="6" fill="#8f9bb3"/><path d="M50 8v8M50 84v8M8 50h8M84 50h8M20 20l6 6M74 74l6 6M80 20l-6 6M26 74l-6 6" fill="none" stroke="#5a6b8c" stroke-width="4"/>`],
+rocket:['ракета',`<path d="M50 4q24 18 20 62H30Q26 22 50 4z" fill="#fff"/><path d="M50 4q12 9 17 22H33Q38 13 50 4z" fill="#e5484d"/><circle cx="50" cy="40" r="9" fill="#5bc0eb"/><path d="M30 50l-14 26 16-4zM70 50l14 26-16-4z" fill="#e5484d"/><path d="M40 66l10 28 10-28z" fill="#ffc727"/>`,1],
+satellite:['спутник',`<rect x="38" y="38" width="24" height="24" rx="4" fill="#c7d0e0"/><rect x="4" y="40" width="30" height="20" fill="#3b78c3"/><rect x="66" y="40" width="30" height="20" fill="#3b78c3"/><path d="M14 40v20M24 40v20M76 40v20M86 40v20M34 50h4M62 50h4" fill="none" stroke-width="2"/><path d="M50 38V22" fill="none" stroke-width="3"/><circle cx="50" cy="18" r="5" fill="#ffc727"/>`],
+foodTube:['туба с космической едой',`<path d="M24 12h52l-6 66H30z" fill="#e8edf5"/><rect x="40" y="78" width="20" height="16" rx="3" fill="#e5484d"/><rect x="30" y="30" width="40" height="26" rx="3" fill="#4fd17a"/>${txt(50,48,11,'БОРЩ')}<path d="M24 12h52" fill="none" stroke-width="6"/>`],
+pot:['кастрюля',`<path d="M22 22q-6-14 4-14M78 22q6-14-4-14" fill="none" stroke="#e5484d" stroke-width="3"/><path d="M8 40h12M80 40h12" fill="none" stroke-width="7"/><path d="M18 34h64v46q0 10-10 10H28q-10 0-10-10z" fill="#e5484d"/><ellipse cx="50" cy="34" rx="34" ry="8" fill="#c7d0e0"/><rect x="44" y="20" width="12" height="8" rx="3" fill="${K}"/>`],
+pan:['сковорода',`<ellipse cx="38" cy="58" rx="32" ry="24" fill="#3a3f4a"/><ellipse cx="38" cy="54" rx="26" ry="18" fill="#5a6b8c"/><path d="M68 50l26-14" stroke="${K}" stroke-width="11" fill="none"/><path d="M68 50l26-14" stroke="#c98a4b" stroke-width="6" fill="none"/><ellipse cx="34" cy="54" rx="10" ry="7" fill="#fff"/><circle cx="34" cy="54" r="4" fill="#ffc727"/>`],
+ladle:['половник',`<path d="M70 8Q60 40 52 60" fill="none" stroke="${K}" stroke-width="9"/><path d="M70 8Q60 40 52 60" fill="none" stroke="#c7d0e0" stroke-width="5"/><path d="M24 62q0 28 26 28t26-28z" fill="#c7d0e0"/><ellipse cx="50" cy="62" rx="26" ry="6" fill="#ffb15c"/>`],
+bread:['хлеб',`<path d="M10 64q0-36 40-36t40 36v8q0 8-8 8H18q-8 0-8-8z" fill="#e0a052"/><path d="M28 44l8 14M46 40l8 14M64 44l8 14" fill="none" stroke="#a8693a" stroke-width="4"/>`],
+rollingPin:['скалка',`<g transform="rotate(-25 50 50)"><rect x="22" y="38" width="56" height="24" rx="8" fill="#e8c48a"/><rect x="4" y="44" width="20" height="12" rx="5" fill="#c98a4b"/><rect x="76" y="44" width="20" height="12" rx="5" fill="#c98a4b"/></g>`],
+flour:['мешок муки',`<path d="M24 20q26 8 52 0l8 66q-34 10-68 0z" fill="#fff"/><path d="M24 20q-4-10 6-12M76 20q4-10-6-12" fill="none" stroke-width="3"/>${txt(50,62,15,'МУКА','#c25e1f')}`],
+cake:['торт',`<rect x="12" y="56" width="76" height="32" rx="4" fill="#ff8fb1"/><rect x="24" y="30" width="52" height="26" rx="4" fill="#ffc2d6"/><path d="M12 64q10 8 19 0t19 0 19 0 19 0M24 38q9 7 17 0t18 0 17 0" fill="none" stroke="#fff" stroke-width="4"/><path d="M38 30V16M50 30V14M62 30V16" fill="none" stroke="#5b8def" stroke-width="4"/><path d="M38 10l2 4h-4zM50 8l2 4h-4zM62 10l2 4h-4z" fill="#ffc727"/>`],
+pipingBag:['кондитерский мешок',`<path d="M14 12h52L52 70H40z" fill="#e8edf5"/><path d="M40 70h12l-6 14z" fill="#8f9bb3"/><path d="M56 88q10-10 20 0t16 0" fill="none" stroke="#ff8fb1" stroke-width="6"/><path d="M14 12q26-8 52 0" fill="none" stroke="#ff8fb1" stroke-width="5"/>`],
+whisk:['венчик',`<rect x="44" y="60" width="12" height="34" rx="5" fill="#e5484d"/><path d="M46 60Q20 30 50 6Q80 30 54 60M48 60Q36 30 50 6Q64 30 52 60" fill="none" stroke="#5a6b8c" stroke-width="3"/>`],
+scales:['весы',`<rect x="14" y="54" width="72" height="34" rx="6" fill="#e8edf5"/><rect x="26" y="62" width="48" height="16" rx="3" fill="#2a3350"/>${txt(50,75,12,'1,250','#9be7a0')}<path d="M10 50h80l-6-12H16z" fill="#c7d0e0"/><circle cx="34" cy="32" r="10" fill="#e5484d"/><circle cx="52" cy="30" r="10" fill="#4fd17a"/><circle cx="68" cy="34" r="9" fill="#e5484d"/>`,1],
+basketFood:['корзина с продуктами',`<rect x="20" y="22" width="14" height="30" rx="3" fill="#fff"/><circle cx="48" cy="38" r="12" fill="#e5484d"/><path d="M58 22l12 4v26H56z" fill="#ffc727"/><path d="M10 46h80l-10 44H20z" fill="#3b78c3"/><path d="M26 56v26M42 56v26M58 56v26M74 56v26" fill="none" stroke="#5b8def" stroke-width="3"/>`],
+priceTag:['ценник',`<path d="M14 30l26-20h46v60H40L14 50z" fill="#ffc727"/><circle cx="30" cy="40" r="5" fill="#fff"/>${txt(62,48,18,'99 р.')}`],
+register:['кассовый аппарат',`<rect x="30" y="8" width="40" height="22" rx="3" fill="#3a3f4a"/>${txt(50,24,12,'120,00','#9be7a0')}<path d="M18 30h64l8 40H10z" fill="#c7d0e0"/><g fill="#fff"><rect x="24" y="38" width="10" height="7" rx="2"/><rect x="38" y="38" width="10" height="7" rx="2"/><rect x="52" y="38" width="10" height="7" rx="2"/><rect x="22" y="50" width="10" height="7" rx="2"/><rect x="36" y="50" width="10" height="7" rx="2"/><rect x="50" y="50" width="10" height="7" rx="2"/></g><rect x="66" y="40" width="12" height="18" rx="2" fill="#e5484d"/><rect x="8" y="70" width="84" height="20" rx="3" fill="#8f9bb3"/>`,1],
+coins:['монеты',`<ellipse cx="38" cy="80" rx="26" ry="9" fill="#e5a400"/><rect x="12" y="52" width="52" height="28" fill="#ffc727"/><ellipse cx="38" cy="52" rx="26" ry="9" fill="#ffd95a"/><path d="M12 62q26 8 52 0M12 72q26 8 52 0" fill="none" stroke="#e5a400" stroke-width="2"/><circle cx="72" cy="40" r="20" fill="#ffd95a"/>${txt(72,47,18,'5')}`],
+scanner:['сканер штрихкода',`<path d="M10 24h62q10 0 10 10v8q0 8-10 8H50l-6 40H26l8-40H10z" fill="#3a3f4a"/><path d="M82 28l12-10v38l-12-10" fill="#e5484d" fill-opacity=".7"/><rect x="20" y="30" width="20" height="10" rx="2" fill="#4fd17a"/>`],
+tray:['поднос',`<ellipse cx="50" cy="74" rx="44" ry="12" fill="#c7d0e0"/><path d="M28 32h18l-3 38H31z" fill="#e8f7ff"/><path d="M30 46h14v22H31z" fill="#ffb15c" ${W}/><path d="M28 32h18l-3 38H31z" fill="none"/><path d="M58 70q0-18 14-18t14 18z" fill="#fff"/><circle cx="72" cy="48" r="3" fill="${K}"/>`],
+menu:['меню',`<rect x="18" y="8" width="64" height="86" rx="6" fill="#7a2a3a"/><rect x="26" y="18" width="48" height="66" rx="3" fill="#fff6dc"/>${txt(50,36,13,'МЕНЮ','#7a2a3a')}<path d="M32 48h36M32 58h36M32 68h36M32 76h24" fill="none" stroke-width="2"/>`],
+notepad:['блокнот для заказов',`<rect x="16" y="14" width="54" height="76" rx="4" fill="#fff"/><rect x="16" y="14" width="54" height="12" rx="4" fill="#e5484d"/><path d="M24 40h38M24 52h38M24 64h30" fill="none" stroke-width="2"/><g transform="rotate(30 78 54)"><rect x="73" y="20" width="10" height="64" fill="#ffc727"/><path d="M73 84l5 12 5-12z" fill="#e8c48a"/></g>`],
+scissors:['ножницы',`<path d="M46 52L80 8M54 52L20 8" fill="none" stroke="${K}" stroke-width="10"/><path d="M46 52L80 8M54 52L20 8" fill="none" stroke="#c7d0e0" stroke-width="6"/><circle cx="34" cy="76" r="15" fill="none" stroke="${K}" stroke-width="10"/><circle cx="66" cy="76" r="15" fill="none" stroke="${K}" stroke-width="10"/><circle cx="34" cy="76" r="15" fill="none" stroke="#e5484d" stroke-width="6"/><circle cx="66" cy="76" r="15" fill="none" stroke="#e5484d" stroke-width="6"/><circle cx="50" cy="56" r="4" fill="${K}"/>`],
+comb:['расчёска',`<g transform="rotate(-20 50 50)"><rect x="8" y="30" width="84" height="16" rx="5" fill="#ff8fb1"/><path d="M14 46v28M22 46v28M30 46v28M38 46v28M46 46v28M54 46v28M62 46v28M70 46v28M78 46v28M86 46v28" fill="none" stroke="#ff8fb1" stroke-width="5"/></g>`],
+hairdryer:['фен',`<path d="M10 40q0-22 30-22h40v34H40Q10 62 10 40z" fill="#5b8def"/><circle cx="34" cy="40" r="10" fill="#bfe8ff"/><rect x="80" y="22" width="10" height="26" rx="3" fill="#3a3f4a"/><path d="M44 62l-6 32h16l4-32z" fill="#5b8def"/><path d="M92 26l6-4M92 36h6M92 46l6 4" fill="none" stroke="#8f9bb3" stroke-width="3"/>`],
+tape:['сантиметровая лента',`<circle cx="36" cy="46" r="28" fill="#ffc727"/><circle cx="36" cy="46" r="10" fill="#fff"/><path d="M50 70h44v14H48z" fill="#ffe28a"/><path d="M56 70v6M64 70v4M72 70v6M80 70v4M88 70v6" fill="none" stroke-width="2"/>`],
+needleThread:['иголка с ниткой',`<path d="M20 88L80 12" stroke="${K}" stroke-width="7" fill="none"/><path d="M20 88L80 12" stroke="#e8edf5" stroke-width="3" fill="none"/><ellipse cx="76" cy="17" rx="2" ry="5" transform="rotate(38 76 17)" fill="#fff"/><path d="M76 16q14 20-14 30t-30 34" fill="none" stroke="#e5484d" stroke-width="3"/>`],
+mannequin:['манекен',`<rect x="46" y="66" width="8" height="22" fill="#a8693a"/><path d="M34 94l16-8 16 8" fill="none" stroke-width="5"/><path d="M28 14q22-10 44 0q-4 16-6 22q8 14 4 32H30q-4-18 4-32q-2-6-6-22z" fill="#e8c48a"/><path d="M50 8v6" fill="none" stroke-width="5"/><path d="M40 36h20" fill="none" stroke="#e5484d" stroke-width="3" stroke-dasharray="3 3"/>`,1],
+sewingMachine:['швейная машина',`<path d="M14 26h60v14H30v26H14z" fill="#e8edf5"/><rect x="66" y="26" width="20" height="50" rx="4" fill="#e8edf5"/><rect x="8" y="70" width="86" height="16" rx="3" fill="#5b8def"/><rect x="20" y="66" width="8" height="10" fill="#8f9bb3"/><circle cx="90" cy="44" r="8" fill="#ffc727"/><rect x="38" y="14" width="10" height="14" fill="#e5484d"/>`,1],
+spool:['катушка ниток',`<rect x="22" y="10" width="56" height="12" rx="4" fill="#c98a4b"/><rect x="22" y="78" width="56" height="12" rx="4" fill="#c98a4b"/><rect x="30" y="22" width="40" height="56" fill="#3b78c3"/><path d="M30 30h40M30 40h40M30 50h40M30 60h40M30 70h40" fill="none" stroke="#5b8def" stroke-width="2"/>`],
+thimble:['напёрсток',`<path d="M26 86V40q0-30 24-30t24 30v46z" fill="#c7d0e0"/><rect x="22" y="80" width="56" height="12" rx="4" fill="#8f9bb3"/><g fill="#8f9bb3" ${W}><circle cx="40" cy="30" r="3"/><circle cx="52" cy="26" r="3"/><circle cx="62" cy="34" r="3"/><circle cx="36" cy="46" r="3"/><circle cx="50" cy="42" r="3"/><circle cx="64" cy="50" r="3"/><circle cx="40" cy="62" r="3"/><circle cx="54" cy="58" r="3"/></g>`],
+boot:['сапог',`<path d="M24 8h36v52l28 12q6 4 6 12v6H24z" fill="#7a4a2a"/><rect x="22" y="86" width="74" height="8" rx="2" fill="${K}"/><path d="M24 20h36" fill="none" stroke="#a8693a" stroke-width="3"/>`],
+awl:['шило',`<g transform="rotate(35 50 50)"><path d="M38 60q0-18 12-18t12 18v20q0 14-12 14T38 80z" fill="#c98a4b"/><path d="M48 42V6l2-4 2 4v36z" fill="#8f9bb3"/></g>`],
+envelope:['письмо',`<rect x="8" y="22" width="84" height="58" rx="4" fill="#fff"/><path d="M8 26l42 30 42-30" fill="none"/><rect x="70" y="28" width="16" height="18" fill="#e5484d"/>`],
+mailBag:['почтовая сумка',`<path d="M24 32q0-24 26-24t26 24" fill="none" stroke="#7a4a2a" stroke-width="5"/><rect x="12" y="30" width="76" height="60" rx="8" fill="#3b78c3"/><path d="M12 34h76v22q-38 12-76 0z" fill="#2f5ea8"/><rect x="42" y="50" width="16" height="12" rx="2" fill="#ffc727"/><path d="M36 74h28" fill="none" stroke="#fff" stroke-width="3"/>`],
+newspaper:['газета',`<rect x="14" y="10" width="72" height="80" rx="3" fill="#fff"/>${txt(50,28,13,'ГАЗЕТА')}<rect x="22" y="36" width="26" height="22" fill="#c7d0e0"/><path d="M54 40h24M54 48h24M54 56h24M22 66h56M22 74h56M22 82h40" fill="none" stroke-width="2"/>`],
+parcel:['посылка',`<path d="M10 34l40-18 40 18-40 18z" fill="#e8b86a"/><path d="M10 34v42l40 18V52z" fill="#d49a48"/><path d="M90 34v42L50 94V52z" fill="#c4883a"/><path d="M30 25l40 18v14" fill="none" stroke="#fff" stroke-width="4"/>`],
+bike:['велосипед',`<circle cx="24" cy="66" r="18" fill="none" stroke="${K}" stroke-width="5"/><circle cx="76" cy="66" r="18" fill="none" stroke="${K}" stroke-width="5"/><path d="M24 66l18-28h30l4 28M42 38l12 28 18-28M48 30h14M70 30l6-6" fill="none" stroke="#4fb36b" stroke-width="5"/>`,1],
+phone:['смартфон с адресом',`<rect x="26" y="6" width="48" height="88" rx="8" fill="#3a3f4a"/><rect x="31" y="14" width="38" height="68" rx="3" fill="#bfe8c9"/><path d="M50 30a10 10 0 0 0-10 10c0 8 10 18 10 18s10-10 10-18a10 10 0 0 0-10-10z" fill="#e5484d"/><circle cx="50" cy="40" r="4" fill="#fff"/><path d="M34 70q16-8 32 0" fill="none" stroke="#3b78c3" stroke-width="3"/>`],
+broom:['метла',`<path d="M70 6L46 54" stroke="${K}" stroke-width="9" fill="none"/><path d="M70 6L46 54" stroke="#c98a4b" stroke-width="5" fill="none"/><path d="M40 50l14 8-8 36q-24-6-34-20z" fill="#e0b46a"/><path d="M42 60l-18 26M46 64l-12 28M50 64l-8 30" fill="none" stroke="#a8793a" stroke-width="2"/><path d="M40 50l14 8" fill="none" stroke="#e5484d" stroke-width="5"/>`],
+shovelSnow:['лопата для снега',`<rect x="46" y="4" width="8" height="54" rx="3" fill="#c98a4b"/><path d="M38 6h24" fill="none" stroke-width="6"/><path d="M18 56h64l-4 36H22z" fill="#3b78c3"/><path d="M26 70q10-6 20 0t20 0" fill="none" stroke="#fff" stroke-width="4"/>`],
+rake:['грабли',`<path d="M50 4v62" stroke="${K}" stroke-width="9" fill="none"/><path d="M50 4v62" stroke="#c98a4b" stroke-width="5" fill="none"/><rect x="14" y="64" width="72" height="8" rx="3" fill="#8f9bb3"/><path d="M18 72v18M30 72v18M42 72v18M58 72v18M70 72v18M82 72v18" fill="none" stroke-width="4"/>`],
+watch:['часы',`<rect x="36" y="4" width="28" height="92" rx="6" fill="#7a4a2a"/><circle cx="50" cy="50" r="28" fill="#ffd95a"/><circle cx="50" cy="50" r="22" fill="#fff"/><path d="M50 36v14l10 6" fill="none" stroke-width="3"/><path d="M50 30v3M70 50h-3M50 70v-3M30 50h3" fill="none" stroke-width="2"/>`],
+loupe:['лупа',`<path d="M62 62l28 28" stroke="${K}" stroke-width="13" fill="none"/><path d="M62 62l28 28" stroke="#a8693a" stroke-width="8" fill="none"/><circle cx="40" cy="40" r="28" fill="#bfe8ff" stroke="#5a6b8c" stroke-width="7"/><path d="M26 32q4-10 14-10" fill="none" stroke="#fff" stroke-width="4"/>`],
+tweezers:['пинцет',`<path d="M50 6L34 90M50 6l16 84" fill="none" stroke="${K}" stroke-width="9"/><path d="M50 6L34 90M50 6l16 84" fill="none" stroke="#c7d0e0" stroke-width="5"/>`],
+ring:['кольцо',`<circle cx="50" cy="62" r="26" fill="none" stroke="${K}" stroke-width="13"/><circle cx="50" cy="62" r="26" fill="none" stroke="#ffc727" stroke-width="8"/><path d="M36 30l14-22 14 22-14 10z" fill="#9be7f5"/>`],
+gem:['драгоценный камень',`<path d="M10 36l18-22h44l18 22-40 50z" fill="#5bc0eb"/><path d="M10 36h80M28 14l10 22 12-22 12 22 10-22M38 36l12 50 12-50" fill="none" stroke-width="2"/><path d="M30 20l6 10" fill="none" stroke="#fff" stroke-width="3"/>`],
+sketchbook:['альбом с эскизами',`<rect x="12" y="10" width="76" height="82" rx="4" fill="#fff"/><path d="M12 10h76v8H12z" fill="#e5484d"/><circle cx="50" cy="30" r="6" fill="none" stroke-width="2"/><path d="M42 40h16l-4 14 14 30H32l14-30z" fill="#ff8fb1"/><path d="M46 40l4 6 4-6" fill="none" stroke-width="2"/>`],
+pitchfork:['вилы',`<path d="M50 32v62" stroke="${K}" stroke-width="9" fill="none"/><path d="M50 32v62" stroke="#c98a4b" stroke-width="5" fill="none"/><path d="M28 6v20q0 8 8 8h28q8 0 8-8V6M50 6v28M39 6v28M61 6v28" fill="none" stroke="#8f9bb3" stroke-width="5"/>`],
+cow:['корова',`<path d="M24 46h52q12 0 12 14v8H18v-8q0-14 6-14z" fill="#fff"/><path d="M40 48q10 6 6 16q-10 0-14-8zM66 50q8 2 8 12h-12q-2-8 4-12z" fill="${K}"/><rect x="22" y="66" width="9" height="26" rx="3" fill="#fff"/><rect x="38" y="66" width="9" height="26" rx="3" fill="#fff"/><rect x="62" y="66" width="9" height="26" rx="3" fill="#fff"/><rect x="76" y="66" width="9" height="26" rx="3" fill="#fff"/><path d="M60 70q4 8 10 0z" fill="#ffb3c6"/><path d="M8 30q0-12 12-12h4q12 0 12 12v12q0 10-10 10h-8Q8 52 8 42z" fill="#fff"/><path d="M8 40q0 12 12 12h4q10 0 12-10z" fill="#ffb3c6"/><circle cx="16" cy="28" r="2.5" fill="${K}"/><circle cx="28" cy="28" r="2.5" fill="${K}"/><path d="M10 18l-4-8M34 18l4-8" fill="none" stroke-width="4"/><path d="M88 52q8 10 4 24" fill="none" stroke-width="3"/>`,1],
+wheat:['колосья пшеницы',`<path d="M30 94q4-40 12-74M50 94V16M70 94q-4-40-12-74" fill="none" stroke="#c99a2e" stroke-width="3"/><g fill="#e8b830"><ellipse cx="42" cy="22" rx="5" ry="9"/><ellipse cx="50" cy="16" rx="5" ry="9"/><ellipse cx="58" cy="22" rx="5" ry="9"/><ellipse cx="40" cy="38" rx="5" ry="9"/><ellipse cx="50" cy="32" rx="5" ry="9"/><ellipse cx="60" cy="38" rx="5" ry="9"/><ellipse cx="50" cy="48" rx="5" ry="9"/></g>`],
+sprout:['росток растения',`<path d="M10 76h80l-8 18H18z" fill="#8a5a2b"/><path d="M50 76V40" fill="none" stroke="#3a8a3a" stroke-width="5"/><path d="M50 50q-30 0-30-26 26 0 30 26zM50 40q26 0 28-24-28 0-28 24z" fill="#4fb36b"/>`],
+tractor:['трактор',`<rect x="24" y="22" width="30" height="30" rx="3" fill="#4fb36b"/><rect x="30" y="28" width="18" height="16" fill="#bfe8ff"/><path d="M14 52h70l6 14H14z" fill="#3a8a3a"/><rect x="66" y="34" width="6" height="18" fill="${K}"/><circle cx="30" cy="70" r="20" fill="${K}"/><circle cx="30" cy="70" r="8" fill="#ffc727"/><circle cx="78" cy="78" r="12" fill="${K}"/><circle cx="78" cy="78" r="5" fill="#ffc727"/>`,1],
+plow:['плуг',`<path d="M10 30h50l20 20" fill="none" stroke="#5a6b8c" stroke-width="7"/><path d="M40 30v30M64 34v30" fill="none" stroke="#5a6b8c" stroke-width="6"/><path d="M30 60l20 0-10 24zM54 64l20 0-10 24z" fill="#e5484d"/><circle cx="84" cy="70" r="10" fill="${K}"/>`],
+canister:['канистра с топливом',`<path d="M22 22h40l16 14v54q0 4-4 4H22q-4 0-4-4V26q0-4 4-4z" fill="#e5484d"/><rect x="26" y="10" width="26" height="12" rx="3" fill="none" stroke-width="5"/><path d="M28 40l40 44M68 40L28 84" fill="none" stroke="#b8323a" stroke-width="3"/><rect x="64" y="14" width="10" height="10" fill="${K}"/>`],
+combine:['зерноуборочный комбайн',`<rect x="30" y="20" width="36" height="34" rx="4" fill="#e5484d"/><rect x="36" y="26" width="22" height="18" fill="#bfe8ff"/><path d="M66 30h20v24H66z" fill="#d9472b"/><path d="M4 56h20l6-10h10v20H4z" fill="#ffc727"/><path d="M8 58l4 8M14 58l4 8M20 58l4 8" fill="none" stroke-width="2"/><rect x="24" y="54" width="66" height="14" fill="#c0392b"/><circle cx="44" cy="76" r="16" fill="${K}"/><circle cx="44" cy="76" r="6" fill="#ffc727"/><circle cx="80" cy="80" r="10" fill="${K}"/>`,1],
+grain:['зерно',`<path d="M10 90q40-60 80 0z" fill="#e8b830"/><g fill="#c99a2e" ${W}><ellipse cx="40" cy="72" rx="3" ry="5"/><ellipse cx="54" cy="64" rx="3" ry="5"/><ellipse cx="62" cy="78" rx="3" ry="5"/><ellipse cx="30" cy="84" rx="3" ry="5"/><ellipse cx="48" cy="82" rx="3" ry="5"/><ellipse cx="70" cy="86" rx="3" ry="5"/></g><path d="M58 40l20-26 10 8-20 26z" fill="#8f9bb3"/>`],
+shears:['секатор',`<path d="M44 56L22 94M56 56l22 38" fill="none" stroke="${K}" stroke-width="13"/><path d="M44 56L24 92M56 56l20 36" fill="none" stroke="#e5484d" stroke-width="8"/><path d="M46 56Q30 30 46 6q10 20 8 50zM54 56q16-26 4-46-12 22-8 46z" fill="#c7d0e0"/><circle cx="50" cy="54" r="5" fill="${K}"/>`],
+wateringCan:['лейка',`<path d="M22 34h44v52q0 6-6 6H28q-6 0-6-6z" fill="#4fb36b"/><path d="M66 50l24-26" stroke="${K}" stroke-width="10" fill="none"/><path d="M66 50l24-26" stroke="#4fb36b" stroke-width="6" fill="none"/><rect x="84" y="14" width="12" height="14" rx="2" transform="rotate(45 90 21)" fill="#3a8a3a"/><path d="M22 44q-18 0-14 22 4 12 14 12" fill="none" stroke-width="5"/><path d="M92 36l4 10M86 38l0 10" fill="none" stroke="#5bc0eb" stroke-width="3"/>`],
+tree:['ёлочка',`<rect x="44" y="80" width="12" height="14" fill="#a8693a"/><path d="M50 4L22 40h12L16 62h14L10 84h80L70 62h14L66 40h12z" fill="#3a8a3a"/><path d="M50 4L30 30M50 20L34 50" fill="none" stroke="#5fbf5f" stroke-width="3"/>`,1],
+birdhouse:['кормушка для птиц',`<path d="M10 40L50 10l40 30z" fill="#c8553d"/><rect x="20" y="40" width="60" height="44" fill="#e0b46a"/><circle cx="50" cy="60" r="10" fill="${K}"/><rect x="14" y="84" width="72" height="8" rx="2" fill="#a8693a"/><path d="M50 92v8" fill="none" stroke-width="6"/>`],
+hive:['улей',`<path d="M10 30l40-20 40 20z" fill="#c8553d"/><rect x="16" y="30" width="68" height="60" fill="#ffc727"/><path d="M16 50h68M16 70h68" fill="none" stroke="#e5a400" stroke-width="3"/><rect x="40" y="80" width="20" height="6" rx="2" fill="${K}"/><ellipse cx="74" cy="16" rx="6" ry="4" fill="#ffc727"/><path d="M70 12q-4-8 4-6M76 12q6-8 4 0" fill="#fff" stroke-width="2"/>`,1],
+honeyJar:['банка мёда',`<rect x="28" y="10" width="44" height="12" rx="3" fill="#e5484d"/><rect x="20" y="22" width="60" height="70" rx="12" fill="#ffb020"/><rect x="28" y="44" width="44" height="26" rx="3" fill="#fff6dc"/>${txt(50,62,12,'МЁД','#c25e1f')}<path d="M26 28q2 10 0 18" fill="none" stroke="#ffd95a" stroke-width="4"/>`],
+smoker:['дымарь',`<path d="M40 22q-6-12 4-18M52 20q4-10-2-16" fill="none" stroke="#c7d0e0" stroke-width="4"/><path d="M32 22h28l-8 14H40z" fill="#8f9bb3"/><rect x="30" y="36" width="34" height="54" rx="4" fill="#c7d0e0"/><path d="M64 46h12q10 0 10 10v20H64z" fill="#a8693a"/><path d="M68 54h14M68 64h14" fill="none" stroke="#7a4a2a" stroke-width="2"/>`],
+fishingRod:['удочка',`<path d="M10 92L70 8" stroke="${K}" stroke-width="6" fill="none"/><path d="M10 92L70 8" stroke="#c98a4b" stroke-width="3" fill="none"/><circle cx="24" cy="74" r="7" fill="#5a6b8c"/><path d="M70 8q16 30 14 60" fill="none" stroke-width="1.5"/><ellipse cx="84" cy="74" rx="5" ry="8" fill="#e5484d"/><path d="M79 74h10" fill="none" stroke="#fff" stroke-width="2"/>`],
+fish:['рыба',`<path d="M10 50q30-30 62 0-32 30-62 0z" fill="#5bc0eb"/><path d="M70 50l22-16v32z" fill="#3b9ac4"/><circle cx="26" cy="46" r="4" fill="${K}"/><path d="M40 38q6 12 0 24M52 38q6 12 0 24" fill="none" stroke="#3b9ac4" stroke-width="3"/>`],
+net:['сачок',`<path d="M60 56L92 92" stroke="${K}" stroke-width="9" fill="none"/><path d="M60 56L92 92" stroke="#c98a4b" stroke-width="5" fill="none"/><path d="M14 38q20 52 40 0" fill="#e8edf5" fill-opacity=".6"/><path d="M20 50l28 0M24 60h20M26 42l10 28M44 42L36 68" fill="none" stroke-width="1.5"/><ellipse cx="38" cy="36" rx="26" ry="14" fill="none" stroke="#5a6b8c" stroke-width="5"/>`],
+milkBucket:['ведро с молоком',`<path d="M22 30q28-28 56 0" fill="none" stroke-width="4"/><path d="M18 34h64l-8 58H26z" fill="#c7d0e0"/><ellipse cx="50" cy="34" rx="32" ry="8" fill="#fff"/><path d="M18 52h62" fill="none" stroke="#8f9bb3" stroke-width="3"/>`],
+hay:['сено',`<path d="M8 90q4-66 42-66t42 66z" fill="#e8c46a"/><path d="M24 80q6-30 14-44M44 84q0-36 6-56M64 82q-4-30-10-50M78 84q-4-20-14-36" fill="none" stroke="#c99a2e" stroke-width="3"/>`],
+sheep:['овца',`<g fill="#fff"><circle cx="34" cy="46" r="16"/><circle cx="52" cy="40" r="16"/><circle cx="70" cy="46" r="16"/><circle cx="44" cy="60" r="16"/><circle cx="64" cy="60" r="16"/></g><rect x="38" y="70" width="8" height="22" rx="3" fill="${K}"/><rect x="60" y="70" width="8" height="22" rx="3" fill="${K}"/><ellipse cx="18" cy="48" rx="12" ry="14" fill="#3a3f4a"/><circle cx="14" cy="44" r="2.5" fill="#fff"/>`,1],
+feedBag:['мешок с кормом',`<path d="M20 20q30 8 60 0l6 70H14z" fill="#c4a06a"/><path d="M20 20q-4-10 8-12M80 20q4-10-8-12" fill="none" stroke-width="3"/>${txt(50,62,14,'КОРМ','#7a4a2a')}`],
+flowerPot:['цветок в горшке',`<path d="M50 60V30" fill="none" stroke="#3a8a3a" stroke-width="4"/><path d="M50 44q-16 0-18-12 14 0 18 12z" fill="#4fb36b"/><g fill="#ff6fa3"><circle cx="50" cy="12" r="9"/><circle cx="62" cy="22" r="9"/><circle cx="38" cy="22" r="9"/><circle cx="44" cy="34" r="0"/></g><circle cx="50" cy="22" r="7" fill="#ffc727"/><path d="M22 60h56l-8 34H30z" fill="#d9674f"/><rect x="18" y="56" width="64" height="10" rx="3" fill="#c8553d"/>`],
+tulips:['букет тюльпанов',`<path d="M30 40l18 50M50 36v54M70 40L52 90" fill="none" stroke="#3a8a3a" stroke-width="4"/><path d="M20 30q0-16 10-22 10 6 10 22-10 10-20 0z" fill="#e5484d"/><path d="M40 26q0-16 10-22 10 6 10 22-10 10-20 0z" fill="#ffc727"/><path d="M60 30q0-16 10-22 10 6 10 22-10 10-20 0z" fill="#ff6fa3"/><path d="M38 70h24l-4 10H42z" fill="#5b8def"/>`],
+leaf:['лист растения',`<path d="M14 86Q10 20 86 12q4 70-72 74z" fill="#4fb36b"/><path d="M14 86L70 30M30 70h20M44 56h18M30 70V52M44 56V40" fill="none" stroke="#2f7a3a" stroke-width="3"/>`],
+recycleBin:['контейнер для раздельного сбора',`<rect x="16" y="14" width="68" height="12" rx="3" fill="#3a8a3a"/><path d="M20 26h60l-6 66H26z" fill="#4fb36b"/><path d="M40 46l10-10 10 10M60 62l-10 14-10-14" fill="none" stroke="#fff" stroke-width="5"/>`],
+lathe:['токарный станок',`<rect x="6" y="62" width="88" height="12" fill="#3b78c3"/><rect x="10" y="74" width="12" height="20" fill="#2f5ea8"/><rect x="78" y="74" width="12" height="20" fill="#2f5ea8"/><rect x="8" y="26" width="26" height="36" rx="3" fill="#5b8def"/><rect x="34" y="38" width="10" height="14" fill="#8f9bb3"/><rect x="44" y="41" width="32" height="8" fill="#c7d0e0"/><rect x="76" y="34" width="16" height="28" rx="3" fill="#5b8def"/><path d="M58 62V52l4-3" fill="none" stroke="#e5484d" stroke-width="4"/>`,1],
+bolt:['болт и гайка',`<path d="M24 14h30l8 14-8 14H24l-8-14z" fill="#8f9bb3"/><rect x="31" y="42" width="16" height="48" fill="#c7d0e0"/><path d="M31 50l16 6M31 60l16 6M31 70l16 6M31 80l16 6" fill="none" stroke-width="2"/><path d="M70 60h14l7 12-7 12H70l-7-12z" fill="#8f9bb3"/><circle cx="77" cy="72" r="5" fill="#fff"/>`],
+anvil:['наковальня',`<path d="M10 30h66q14 0 18 10H70v14q-4 6-14 8v12H36V62q-10-2-14-8V40q-10-2-12-10z" fill="#5a6b8c"/><rect x="26" y="74" width="40" height="18" rx="2" fill="#3a3f4a"/><path d="M14 32h62" fill="none" stroke="#c7d0e0" stroke-width="3"/>`,1],
+tongs:['кузнечные клещи',`<path d="M40 50L18 94M60 50l22 44" fill="none" stroke="${K}" stroke-width="9"/><path d="M40 50L18 94M60 50l22 44" fill="none" stroke="#5a6b8c" stroke-width="5"/><path d="M40 50L36 10h10l4 36M60 50l4-40H54l-4 36" fill="#5a6b8c"/><rect x="34" y="4" width="32" height="10" rx="3" fill="#ff7a1a"/><circle cx="50" cy="48" r="5" fill="${K}"/>`],
+horseshoe:['подкова',`<path d="M20 90V46a30 30 0 0 1 60 0v44H64V46a14 14 0 0 0-28 0v44z" fill="#8f9bb3"/><g fill="${K}" ${W}><circle cx="28" cy="78" r="3"/><circle cx="28" cy="62" r="3"/><circle cx="72" cy="78" r="3"/><circle cx="72" cy="62" r="3"/><circle cx="36" cy="30" r="3"/><circle cx="64" cy="30" r="3"/></g>`],
+potWheel:['гончарный круг',`<path d="M36 40q-8-30 14-32 22 2 14 32 8 6 6 18H30q-2-12 6-18z" fill="#c8693d"/><path d="M40 20h20" fill="none" stroke="#a8502b" stroke-width="3"/><ellipse cx="50" cy="62" rx="40" ry="9" fill="#8f9bb3"/><rect x="44" y="66" width="12" height="20" fill="#5a6b8c"/><rect x="20" y="86" width="60" height="8" rx="3" fill="#3a3f4a"/><path d="M8 50q-4 12 4 16M92 50q4 12-4 16" fill="none" stroke="#5b8def" stroke-width="3"/>`,1],
+jug:['глиняный кувшин',`<path d="M62 30q22 2 18 22t-18 14" fill="none" stroke-width="6"/><path d="M36 10h28l-4 14q20 14 16 40-4 26-26 28-22-2-26-28-4-26 16-40z" fill="#c8693d"/><path d="M28 50q22 8 44 0" fill="none" stroke="#fff6dc" stroke-width="4"/>`],
+clay:['кусок глины',`<path d="M12 80q-4-30 20-38 6-20 26-16 24 2 30 26 8 26-14 34-34 10-62-6z" fill="#b5653d"/><path d="M30 56q10-6 18 2M56 46q10 2 14 10" fill="none" stroke="#8a4a2a" stroke-width="3"/>`],
+geoHammer:['геологический молоток',`<g transform="rotate(-35 50 50)"><rect x="45" y="28" width="10" height="66" rx="4" fill="#3b78c3"/><path d="M14 16h56l20 10H70v8H14z" fill="#8f9bb3"/></g>`],
+crystal:['образец минерала',`<path d="M14 88l12-40 14 40zM34 88L48 14l16 74zM58 88l14-50 14 50z" fill="#b57edc"/><path d="M48 14l-4 74M72 38l-4 50" fill="none" stroke="#e5d0ff" stroke-width="3"/><path d="M8 88h84" fill="none" stroke="#8a5a2b" stroke-width="6"/>`],
+pickaxe:['кирка',`<path d="M50 30v64" stroke="${K}" stroke-width="10" fill="none"/><path d="M50 30v64" stroke="#c98a4b" stroke-width="6" fill="none"/><path d="M8 40q42-34 84 0-42-20-84 0z" fill="#8f9bb3"/>`],
+coal:['уголь',`<path d="M10 88l10-26 18-6 12 14-6 18zM40 88l10-34 22-8 16 20-4 22z" fill="#2e3340"/><path d="M52 54l10 4M24 66l8 2" fill="none" stroke="#5a6b8c" stroke-width="3"/>`],
+mineCart:['вагонетка с углём',`<path d="M24 30q6-14 18-6 10-14 22-2 12-6 14 8z" fill="#2e3340"/><path d="M12 30h76l-8 42H20z" fill="#8a5a2b"/><path d="M20 42h62M22 56h58" fill="none" stroke="#6a4020" stroke-width="3"/><circle cx="32" cy="78" r="8" fill="${K}"/><circle cx="68" cy="78" r="8" fill="${K}"/><path d="M4 90h92" fill="none" stroke="#5a6b8c" stroke-width="5"/>`,1],
+steelLadle:['ковш с расплавленным металлом',`<path d="M50 8v12" fill="none" stroke-width="5"/><path d="M24 20q26-18 52 0" fill="none" stroke-width="5"/><path d="M16 30h68l-8 56q-26 10-52 0z" fill="#5a6b8c"/><ellipse cx="50" cy="30" rx="34" ry="8" fill="#ff7a1a"/><path d="M84 32q12 10 6 30" fill="none" stroke="#ffc727" stroke-width="6"/>`],
+ingot:['слитки металла',`<path d="M10 78l10-18h34l10 18z" fill="#c7d0e0"/><path d="M36 78l10-18h34l10 18z" fill="#b0bccf"/><path d="M22 58l10-18h34l10 18z" fill="#dfe5ee"/><path d="M32 46h30" fill="none" stroke="#fff" stroke-width="3"/>`],
+laptop:['ноутбук',`<rect x="16" y="16" width="68" height="46" rx="4" fill="#3a3f4a"/><rect x="21" y="21" width="58" height="36" fill="#1f2a44"/><path d="M28 30h14M28 38h24M34 46h18" fill="none" stroke="#4fd17a" stroke-width="3"/><path d="M6 66h88l-6 14H12z" fill="#c7d0e0"/>`],
+codeScreen:['монитор с программным кодом',`<rect x="6" y="10" width="88" height="62" rx="5" fill="#3a3f4a"/><rect x="12" y="16" width="76" height="50" fill="#1f2a44"/><path d="M20 28l-6 6 6 6M80 28l6 6-6 6" fill="none" stroke="#ffc727" stroke-width="3"/><path d="M28 26h20M34 34h30M34 42h22M28 50h16M28 58h28" fill="none" stroke-width="3" stroke="#5bc0eb"/><path d="M52 26h10M60 42h12" fill="none" stroke="#ff8fb1" stroke-width="3"/><rect x="42" y="72" width="16" height="12" fill="#5a6b8c"/><rect x="28" y="84" width="44" height="8" rx="3" fill="#5a6b8c"/>`,1],
+mouse:['компьютерная мышь',`<path d="M70 12q-30 0-20 30" fill="none" stroke-width="3"/><rect x="26" y="36" width="48" height="58" rx="24" fill="#e8edf5"/><path d="M50 36v22M26 58h48" fill="none" stroke-width="2"/><rect x="47" y="42" width="6" height="10" rx="3" fill="#5b8def"/>`],
+weatherVane:['флюгер',`<path d="M50 30v64" fill="none" stroke-width="5"/><path d="M14 30h60" fill="none" stroke-width="5"/><path d="M74 20l18 10-18 10z" fill="#e5484d"/><path d="M14 18l12 12-12 12h12l10-12-10-12z" fill="#ffc727"/><path d="M34 56h32" fill="none" stroke-width="3"/>${txt(28,62,12,'З')}${txt(72,62,12,'В')}<path d="M36 94h28" fill="none" stroke-width="6"/>`],
+rainGauge:['осадкомер',`<path d="M24 10h52L62 30H38z" fill="#c7d0e0"/><rect x="34" y="30" width="32" height="62" rx="4" fill="#e8f7ff"/><rect x="36" y="60" width="28" height="30" fill="#5bc0eb" ${W}/><path d="M66 40h-8M66 50h-8M66 60h-8M66 70h-8M66 80h-8" fill="none" stroke-width="2"/><path d="M14 4q4 8 0 10M86 4q4 8 0 10" fill="none" stroke="#5bc0eb" stroke-width="3"/>`],
+stopwatch:['секундомер',`<rect x="42" y="4" width="16" height="10" rx="3" fill="${K}"/><path d="M76 20l8-8" fill="none" stroke-width="5"/><circle cx="50" cy="56" r="38" fill="#e5484d"/><circle cx="50" cy="56" r="30" fill="#fff"/><path d="M50 56V34M50 56l14 8" fill="none" stroke-width="4"/><path d="M50 28v4M78 56h-4M50 84v-4M22 56h4" fill="none" stroke-width="2"/>`],
+cup:['кубок',`<path d="M22 14h56v18q0 28-28 34-28-6-28-34z" fill="#ffc727"/><path d="M22 22H8q0 22 20 24M78 22h14q0 22-20 24" fill="none" stroke-width="5"/><rect x="44" y="64" width="12" height="14" fill="#e5a400"/><rect x="28" y="78" width="44" height="14" rx="3" fill="#a8693a"/><path d="M50 26l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z" fill="#fff6a0"/>`],
+medal:['медаль',`<path d="M30 6h16l10 34H40zM70 6H54L44 40h16z" fill="#3b78c3"/><path d="M38 6l10 34M62 6L52 40" fill="none" stroke="#e5484d" stroke-width="4"/><circle cx="50" cy="64" r="28" fill="#ffc727"/><circle cx="50" cy="64" r="20" fill="#ffd95a"/>${txt(50,73,24,'1','#c27a00')}`],
+sneakers:['кроссовки',`<path d="M8 56q0-26 20-26 8 14 24 14l30 10q10 4 10 16v8H8z" fill="#fff"/><path d="M8 72h84v10q0 6-6 6H14q-6 0-6-6z" fill="#e5484d"/><path d="M34 40l10 6M40 36l10 6" fill="none" stroke="#3b78c3" stroke-width="4"/><path d="M56 50q10 8 24 8" fill="none" stroke="#3b78c3" stroke-width="4"/>`],
+testTubes:['пробирки в штативе',`<rect x="22" y="10" width="14" height="70" rx="7" fill="#e8f7ff"/><rect x="44" y="10" width="14" height="70" rx="7" fill="#e8f7ff"/><rect x="66" y="10" width="14" height="70" rx="7" fill="#e8f7ff"/><rect x="24" y="44" width="10" height="34" rx="5" fill="#e5484d" ${W}/><rect x="46" y="34" width="10" height="44" rx="5" fill="#4fd17a" ${W}/><rect x="68" y="52" width="10" height="26" rx="5" fill="#5b8def" ${W}/><rect x="10" y="40" width="80" height="10" rx="2" fill="#c98a4b"/><rect x="10" y="80" width="80" height="12" rx="2" fill="#c98a4b"/>`],
+pipette:['пипетка',`<g transform="rotate(35 50 50)"><ellipse cx="50" cy="18" rx="12" ry="14" fill="#e5484d"/><rect x="45" y="30" width="10" height="56" rx="2" fill="#e8f7ff"/><path d="M45 86l5 10 5-10" fill="#e8f7ff"/><rect x="47" y="60" width="6" height="26" fill="#9be7a0" ${W}/></g>`],
+petri:['чашка Петри',`<ellipse cx="50" cy="60" rx="42" ry="20" fill="#e8f7ff"/><ellipse cx="50" cy="54" rx="42" ry="20" fill="#f4fbff"/><g fill="#ffc727" ${W}><circle cx="36" cy="52" r="5"/><circle cx="56" cy="48" r="4"/><circle cx="62" cy="60" r="6"/><circle cx="44" cy="62" r="3"/></g><path d="M22 44q8-6 16-6" fill="none" stroke="#fff" stroke-width="3"/>`]
+};
+
+/* ---------- Человек ---------- */
+const SKIN = ['#f6d2b3', '#eebf98', '#f3c9a5', '#dfa883'];
+const HAIR = ['#3b2618', '#6b4226', '#1f1a17', '#b8752f', '#8a5a2b', '#d8a24a'];
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f)))); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
+
+function hat(t, c, hc) {
+  switch (t) {
+    case 'chef': return `<rect x="50" y="26" width="44" height="12" fill="#fff"/><path d="M50 28q-16-6-8-20 8-12 18-4 6-14 18-6 12-8 18 6 10 2 4 24z" fill="#fff"/><path d="M60 14v12M72 10v16M84 14v12" fill="none" stroke="#dde3ee" stroke-width="2"/>`;
+    case 'hard': return `<path d="M45 42q0-28 27-28t27 28z" fill="${hc || '#ffc727'}"/><path d="M72 14v28" fill="none" stroke="${shade(hc || '#ffc727', .8)}" stroke-width="5"/><rect x="40" y="38" width="64" height="8" rx="4" fill="${shade(hc || '#ffc727', .85)}"/>`;
+    case 'miner': return `<path d="M45 42q0-28 27-28t27 28z" fill="#3a3f4a"/><rect x="40" y="38" width="64" height="8" rx="4" fill="#2a2f3a"/><rect x="63" y="20" width="18" height="14" rx="4" fill="#c7d0e0"/><circle cx="72" cy="27" r="5" fill="#fff6a0"/>`;
+    case 'fire': return `<path d="M44 42q0-30 28-30t28 30z" fill="#e5484d"/><path d="M72 10q4 14 0 32" fill="none" stroke="#ffc727" stroke-width="6"/><path d="M38 40q34 10 70 0l-2 8q-34 8-66 0z" fill="#b8323a"/><rect x="62" y="22" width="20" height="12" rx="3" fill="#ffc727"/>`;
+    case 'police': return `<rect x="46" y="28" width="52" height="12" fill="${c || '#2a3350'}"/><ellipse cx="72" cy="26" rx="32" ry="10" fill="${c || '#2f4a7a'}"/><path d="M46 38q26 8 52 0l-2 7q-24 7-48 0z" fill="#1f1a17"/><rect x="46" y="30" width="52" height="5" fill="#e5484d"/><circle cx="72" cy="27" r="5" fill="#ffc727"/>`;
+    case 'pilot': return `<rect x="46" y="28" width="52" height="12" fill="#1e3a5f"/><ellipse cx="72" cy="26" rx="32" ry="10" fill="#1e3a5f"/><path d="M46 38q26 8 52 0l-2 7q-24 7-48 0z" fill="#1f1a17"/><path d="M58 30h28l-14 6z" fill="#ffc727"/>`;
+    case 'captain': return `<rect x="46" y="28" width="52" height="12" fill="#1f1a17"/><ellipse cx="72" cy="26" rx="32" ry="10" fill="#fff"/><path d="M46 38q26 8 52 0l-2 7q-24 7-48 0z" fill="#1f1a17"/><circle cx="72" cy="33" r="5" fill="#ffc727"/>`;
+    case 'sailor': return `<ellipse cx="72" cy="28" rx="30" ry="10" fill="#fff"/><rect x="44" y="30" width="56" height="9" rx="2" fill="#1e3a5f"/><path d="M98 34q10 10 6 24M100 34q12 6 12 20" fill="none" stroke="#1e3a5f" stroke-width="3"/>`;
+    case 'medcap': return `<path d="M48 40q0-24 24-24t24 24z" fill="#fff"/><rect x="47" y="34" width="50" height="7" rx="3" fill="#f2f5fa"/><path d="M72 20v12M66 26h12" fill="none" stroke="#e5484d" stroke-width="4"/>`;
+    case 'beret': return `<ellipse cx="66" cy="32" rx="32" ry="11" fill="${c || '#e5484d'}"/><circle cx="62" cy="20" r="3" fill="${c || '#e5484d'}"/>`;
+    case 'straw': return `<ellipse cx="72" cy="38" rx="44" ry="8" fill="#e8c46a"/><path d="M50 38q0-26 22-26t22 26z" fill="#f0d27e"/><rect x="50" y="30" width="44" height="6" fill="#e5484d"/>`;
+    case 'cap': return `<path d="M46 40q0-26 26-26t26 26z" fill="${c || '#3b78c3'}"/><path d="M90 36q20 0 22 8H88z" fill="${shade(c || '#3b78c3', .75)}"/><circle cx="72" cy="15" r="3" fill="${shade(c || '#3b78c3', .75)}"/>`;
+    case 'scarf': return `<path d="M44 44q0-30 28-30t28 30q-28-10-56 0z" fill="${c || '#ff6fa3'}"/><g fill="#fff" stroke="none"><circle cx="62" cy="26" r="2.5"/><circle cx="76" cy="22" r="2.5"/><circle cx="86" cy="32" r="2.5"/></g>`;
+    case 'mil': return `<path d="M44 44q0-32 28-32t28 32z" fill="#5b6b3a"/><rect x="40" y="40" width="64" height="7" rx="3" fill="#4a5830"/><path d="M58 22l6 6M80 20l-4 8M66 34h8" fill="none" stroke="#7d8f50" stroke-width="3"/>`;
+    case 'weld': return `<path d="M44 34q28-24 56 0v36q-28 18-56 0z" fill="#3a3f4a"/><rect x="54" y="44" width="36" height="12" rx="2" fill="#4fd17a"/>`;
+    case 'space': return `<circle cx="72" cy="54" r="36" fill="#bfe8ff" fill-opacity=".35"/><path d="M48 32q10-12 26-12" fill="none" stroke="#fff" stroke-width="5"/>`;
+    case 'diver': return `<rect x="50" y="44" width="44" height="18" rx="8" fill="#ffc727"/><rect x="54" y="47" width="16" height="12" rx="4" fill="#bfe8ff"/><rect x="74" y="47" width="16" height="12" rx="4" fill="#bfe8ff"/><path d="M98 52V24" fill="none" stroke="#3b78c3" stroke-width="5"/><path d="M47 34q25-14 50 0" fill="none" stroke="#1e3a5f" stroke-width="8"/>`;
+    case 'bee': return `<ellipse cx="72" cy="38" rx="40" ry="7" fill="#e8c46a"/><path d="M50 38q0-24 22-24t22 24z" fill="#f0d27e"/><path d="M34 40q-2 34 10 46h56q12-12 10-46z" fill="#fff" fill-opacity=".55"/><path d="M42 52h60M40 64h64M42 76h60M60 40v44M84 40v44" fill="none" stroke="#5a6b8c" stroke-width="1"/>`;
+    default: return '';
+  }
+}
+function acc(a) {
+  switch (a) {
+    case 'stetho': return `<path d="M60 86q-8 22 4 30M84 86q8 22-4 30" fill="none" stroke="#5a6b8c" stroke-width="4"/><circle cx="72" cy="124" r="7" fill="#c7d0e0"/><path d="M64 116q8 8 8 2M80 116q-8 8-8 2" fill="none" stroke="#5a6b8c" stroke-width="3"/>`;
+    case 'badge': return `<path d="M88 108l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffc727"/>`;
+    case 'glasses': return `<circle cx="63" cy="54" r="7" fill="#fff" fill-opacity=".3" stroke-width="2.5"/><circle cx="81" cy="54" r="7" fill="#fff" fill-opacity=".3" stroke-width="2.5"/><path d="M70 54h4" fill="none" stroke-width="2.5"/>`;
+    case 'mask': return `<path d="M56 58h32q2 14-6 18-10 4-20 0-8-4-6-18z" fill="#9be7f5"/><path d="M58 64h28M58 70h28" fill="none" stroke-width="1.5"/>`;
+    case 'headset': return `<path d="M46 50q0-30 26-30t26 30" fill="none" stroke="#3a3f4a" stroke-width="5"/><rect x="42" y="46" width="10" height="16" rx="4" fill="#3a3f4a"/><rect x="92" y="46" width="10" height="16" rx="4" fill="#3a3f4a"/><path d="M47 62q2 10 16 8" fill="none" stroke-width="3"/>`;
+    case 'bowtie': return `<path d="M62 86l10 5-10 5zM82 86l-10 5 10 5z" fill="#e5484d"/>`;
+    case 'tape': return `<path d="M58 84q-8 30-4 46M86 84q8 30 4 46" fill="none" stroke="#ffc727" stroke-width="5"/>`;
+    case 'scarfN': return `<path d="M60 84h24l-12 12z" fill="#e5484d"/><path d="M72 96l-6 12M72 96l6 12" fill="none" stroke="#e5484d" stroke-width="5"/>`;
+    default: return '';
+  }
+}
+/* o = {h:'s|l|b', u, c, hat, a, hc}, seed — число */
+function person(o, seed) {
+  const sk = SKIN[seed % SKIN.length], hc = HAIR[(seed >> 1) % HAIR.length];
+  const c = o.c || '#3b78c3', u = o.u || 'tunic';
+  const dark = shade(c, .82);
+  let pants = '#34405e', top = c;
+  if (u === 'overall') { pants = c; top = '#f4f4f4'; }
+  if (u === 'space') pants = '#e8edf5';
+  if (u === 'vest') top = '#4a6fa5';
+  if (u === 'uniform' || u === 'suit') pants = shade(c, .7);
+  let s = `<ellipse cx="72" cy="204" rx="46" ry="7" fill="#000" fill-opacity=".14" stroke="none"/>`;
+  s += `<rect x="52" y="148" width="18" height="50" rx="6" fill="${pants}"/><rect x="76" y="148" width="18" height="50" rx="6" fill="${pants}"/>`;
+  s += `<ellipse cx="59" cy="199" rx="14" ry="6" fill="${K}"/><ellipse cx="87" cy="199" rx="14" ry="6" fill="${K}"/>`;
+  if (o.h === 'l') s += `<path d="M44 54q-4-34 28-34t28 34v40q-8 6-14 0V64H58v30q-6 6-14 0z" fill="${hc}"/>`;
+  // руки
+  const sleeve = u === 'vest' ? '#4a6fa5' : (u === 'overall' ? '#f4f4f4' : (u === 'coat' ? c : top));
+  s += `<path d="M44 104q-14 24-10 52" fill="none" stroke="${K}" stroke-width="17"/><path d="M44 104q-14 24-10 52" fill="none" stroke="${sleeve}" stroke-width="11"/>`;
+  s += `<path d="M100 104q22-6 22-32" fill="none" stroke="${K}" stroke-width="17"/><path d="M100 104q22-6 22-32" fill="none" stroke="${sleeve}" stroke-width="11"/>`;
+  s += `<circle cx="34" cy="158" r="8" fill="${sk}"/>`;
+  // туловище
+  s += `<path d="M40 104q0-18 18-20h28q18 2 18 20v52q-32 6-64 0z" fill="${top}"/>`;
+  if (u === 'coat') s += `<path d="M40 150h64v18q-32 6-64 0z" fill="${c}"/><path d="M60 86l12 24 12-24M72 110v50" fill="none" stroke-width="2.5"/><rect x="80" y="126" width="14" height="12" rx="2" fill="none" stroke-width="2"/>`;
+  if (u === 'overall') s += `<path d="M52 112h40v46q-20 4-40 0z" fill="${c}"/><path d="M52 112L46 88M92 112l6-24" fill="none" stroke="${c}" stroke-width="6"/><rect x="64" y="120" width="16" height="12" rx="2" fill="${dark}"/>`;
+  if (u === 'apron') s += `<path d="M52 98h40v62q-20 6-40 0z" fill="#fff"/><path d="M56 98q16-14 32 0" fill="none" stroke-width="2"/><rect x="62" y="128" width="20" height="14" rx="2" fill="none" stroke-width="2"/>`;
+  if (u === 'suit') s += `<path d="M60 84l12 30 12-30z" fill="#fff"/><path d="M72 92l-4 6 4 18 4-18z" fill="${o.tie || '#e5484d'}"/><path d="M60 84l12 30M84 84l-12 30" fill="none" stroke-width="2.5"/>`;
+  if (u === 'vest') s += `<path d="M48 90h16l8 14 8-14h16v64q-24 6-48 0z" fill="${c}"/><path d="M48 120h48M48 136h48" fill="none" stroke="#e8f040" stroke-width="5"/>`;
+  if (u === 'uniform') s += `<rect x="40" y="140" width="64" height="8" fill="${shade(c, .6)}"/><rect x="68" y="139" width="8" height="10" rx="1" fill="#ffc727"/><path d="M72 88v50" fill="none" stroke-width="2"/><circle cx="72" cy="100" r="2" fill="#ffc727"/><circle cx="72" cy="116" r="2" fill="#ffc727"/><rect x="46" y="100" width="14" height="10" rx="2" fill="none" stroke-width="2"/><rect x="84" y="100" width="14" height="10" rx="2" fill="none" stroke-width="2"/>`;
+  if (u === 'tunic') s += `<path d="M60 84q12 14 24 0" fill="none" stroke-width="2.5"/>`;
+  if (u === 'space') s += `<rect x="54" y="104" width="36" height="22" rx="4" fill="#c7d0e0"/><circle cx="62" cy="115" r="4" fill="#e5484d"/><circle cx="74" cy="115" r="4" fill="#4fd17a"/><rect x="82" y="110" width="6" height="10" fill="#3b78c3"/><path d="M40 140h64" fill="none" stroke="#3b78c3" stroke-width="5"/>`;
+  // голова
+  s += `<rect x="63" y="72" width="18" height="16" fill="${sk}"/>`;
+  s += `<circle cx="47" cy="56" r="6" fill="${sk}"/><circle cx="97" cy="56" r="6" fill="${sk}"/><circle cx="72" cy="54" r="25" fill="${sk}"/>`;
+  s += `<circle cx="63" cy="54" r="3" fill="${K}" stroke="none"/><circle cx="81" cy="54" r="3" fill="${K}" stroke="none"/><circle cx="57" cy="63" r="4" fill="#ff8f8f" fill-opacity=".5" stroke="none"/><circle cx="87" cy="63" r="4" fill="#ff8f8f" fill-opacity=".5" stroke="none"/>`;
+  if (o.a !== 'mask' && o.hat !== 'weld') s += `<path d="M64 66q8 7 16 0" fill="none" stroke-width="2.5"/>`;
+  if (o.hat !== 'weld') {
+    if (o.h === 's' || !o.h) s += `<path d="M47 52q-2-28 25-29 27 1 25 29-6-14-25-14T47 52z" fill="${hc}"/>`;
+    if (o.h === 'l') s += `<path d="M47 52q-2-28 25-29 27 1 25 29-10-16-30-10z" fill="${hc}"/>`;
+    if (o.h === 'b') s += `<circle cx="72" cy="24" r="10" fill="${hc}"/><path d="M47 52q-2-28 25-29 27 1 25 29-6-14-25-14T47 52z" fill="${hc}"/>`;
+  }
+  s += acc(o.a);
+  s += hat(o.hat, o.hatc, o.hcol);
+  return s;
+}
+
+/* ---------- Сцены ---------- */
+const DECOR = {
+  med: `<rect x="196" y="14" width="110" height="80" rx="6" fill="#fff" fill-opacity=".45"/><path d="M251 14v80M196 54h110" stroke="#fff" stroke-width="4"/><rect x="18" y="16" width="34" height="34" rx="6" fill="#fff" fill-opacity=".7"/><path d="M35 22v22M24 33h22" stroke="#e5484d" stroke-width="7"/>`,
+  edu: `<rect x="190" y="20" width="120" height="10" fill="#fff" fill-opacity=".5"/><rect x="190" y="70" width="120" height="10" fill="#fff" fill-opacity=".5"/><g fill-opacity=".55"><rect x="200" y="36" width="10" height="34" fill="#e5484d"/><rect x="212" y="40" width="10" height="30" fill="#3b78c3"/><rect x="224" y="34" width="10" height="36" fill="#4fb36b"/><rect x="236" y="38" width="10" height="32" fill="#ffc727"/></g>`,
+  safe: `<g fill="#fff" fill-opacity=".45"><rect x="180" y="60" width="30" height="120"/><rect x="214" y="30" width="36" height="150"/><rect x="254" y="80" width="26" height="100"/><rect x="284" y="50" width="30" height="130"/></g>`,
+  build: `<g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5"><path d="M286 180V20M240 20h76M286 40l-40-20"/><path d="M200 180v-60h56v60M200 140h56"/></g>`,
+  trans: `<g fill="#fff" fill-opacity=".6"><ellipse cx="240" cy="30" rx="34" ry="12"/><ellipse cx="268" cy="22" rx="22" ry="12"/><ellipse cx="60" cy="24" rx="26" ry="9"/></g>`,
+  serv: `<path d="M0 0h320v26q-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0-10 12-20 0z" fill="#fff" fill-opacity=".5"/>`,
+  agro: `<circle cx="276" cy="40" r="24" fill="#ffd95a"/><path d="M0 170q80-40 160-10t160-20v80H0z" fill="#7fcf6a" fill-opacity=".7"/>`,
+  prod: `<g fill="#fff" fill-opacity=".45"><path d="M184 180v-70l30 20v-20l30 20v-20l30 20V60h14v120z"/><rect x="288" y="40" width="12" height="40"/></g><circle cx="296" cy="28" r="9" fill="#fff" fill-opacity=".35"/>`
+};
+const OUT = `stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+function useT(k, x, y, s) { return `<use href="#t-${k}" x="${x}" y="${y}" width="${s}" height="${s}"/>`; }
+function scene(p) {
+  const held = p.tools.find(k => T[k] && !T[k][2]);
+  const rest = p.tools.filter(k => k !== held);
+  let s = `<svg viewBox="0 0 320 220" class="scene" role="img" aria-label="Кто это? Иллюстрация к профессии">`;
+  s += DECOR[p.cat] || '';
+  s += `<rect x="0" y="184" width="320" height="36" fill="#fff" fill-opacity=".35"/>`;
+  s += `<circle cx="252" cy="76" r="56" fill="#fff" fill-opacity=".5"/><circle cx="262" cy="166" r="40" fill="#fff" fill-opacity=".5"/>`;
+  if (rest[0]) s += useT(rest[0], 200, 24, 104);
+  if (rest[1]) s += useT(rest[1], 224, 128, 76);
+  s += `<g transform="translate(8 8)" ${OUT}>${person(p.look, p.seed)}`;
+  if (held) s += `</g>${useT(held, 104, 30, 70)}<g transform="translate(8 8)" ${OUT}><circle cx="122" cy="70" r="8" fill="${SKIN[p.seed % SKIN.length]}"/>`;
+  else s += `<circle cx="122" cy="70" r="8" fill="${SKIN[p.seed % SKIN.length]}"/>`;
+  s += `</g></svg>`;
+  return s;
+}
+function toolsOnly(keys) {
+  return keys.map(k => `<svg viewBox="0 0 100 100" class="ti" role="img" aria-label="${T[k][0]}"><use href="#t-${k}"/></svg>`).join('');
+}
+function icon(k) { return `<svg viewBox="0 0 100 100" class="ti" role="img" aria-label="${T[k][0]}"><use href="#t-${k}"/></svg>`; }
+function sprite() {
+  return Object.keys(T).map(k => `<symbol id="t-${k}" viewBox="0 0 100 100"><g ${OUT}>${T[k][1]}</g></symbol>`).join('');
+}
+return { T, scene, icon, toolsOnly, sprite };
+})();
+
+</script>
+<script>
+/* Мир профессий: база профессий.
+   look: причёска|одежда|цвет|головной убор|аксессуар|цвет убора
+   k — ключевые слова для проверки названия, g — группа похожих профессий (не ставятся рядом в вариантах) */
+window.CATS = {
+  med: 'Медицина и здоровье', edu: 'Образование, наука и культура', safe: 'Безопасность и помощь людям',
+  build: 'Строительство и ремонт', trans: 'Транспорт', serv: 'Сфера обслуживания',
+  agro: 'Сельское хозяйство и природа', prod: 'Производство и современные профессии'
+};
+window.PROFS = (function () {
+const L = [];
+function P(id, name, cat, look, tools, does, ben, k, g) {
+  const a = look.split('|');
+  L.push({ id, name, cat, look: { h: a[0], u: a[1], c: a[2], hat: a[3], a: a[4], hatc: a[5], hcol: a[5] },
+    tools: tools.split(' '), does, ben, k: (k || name).split(' '), g: g || id });
+}
+/* ---- Медицина ---- */
+P('vrach','врач','med','s|coat|#ffffff|medcap|stetho','stetho thermo tonometer','Он осматривает больных, ставит диагноз и назначает лечение.','Его работа помогает людям выздоравливать и сохранять здоровье.','врач доктор терапевт','doc');
+P('pediatr','педиатр','med','l|coat|#ffffff||stetho','stetho babyscale thermo','Она лечит детей: осматривает малышей, следит за их ростом и назначает лечение.','Благодаря её работе дети растут здоровыми и крепкими.','педиатр детский','doc');
+P('stomatolog','стоматолог','med','s|coat|#dff3ff||mask','dentMirror drill tooth','Он лечит и удаляет больные зубы, ставит пломбы и учит правильно ухаживать за зубами.','Его работа сохраняет людям здоровые зубы и красивую улыбку.','стоматолог зубной дантист','doc');
+P('hirurg','хирург','med','s|coat|#7fd1c1|medcap|mask','scalpel gloves maskMed','Он делает операции: лечит больных с помощью хирургических инструментов.','Его работа спасает жизни людей и возвращает им здоровье.','хирург','doc');
+P('medsestra','медицинская сестра','med','b|coat|#ffffff|medcap|','syringe bandage thermo','Она делает уколы и перевязки, измеряет температуру и ухаживает за больными.','Благодаря её заботе больные быстрее выздоравливают.','медсестра медицинская медсестричка','doc');
+P('veterinar','ветеринар','med','s|coat|#bfe8c9||stetho','cat syringe stetho','Он лечит домашних и сельскохозяйственных животных, делает им прививки.','Его работа помогает животным быть здоровыми, а людям — получать полезные продукты и радоваться питомцам.','ветеринар ветврач звериный','vet');
+P('farmacevt','фармацевт','med','l|coat|#ffffff||glasses','pills bottleMed mortar','Она продаёт лекарства в аптеке, готовит их и объясняет, как правильно их принимать.','Благодаря её работе люди получают нужные лекарства и лечатся правильно.','фармацевт провизор аптекарь');
+P('okulist','окулист (офтальмолог)','med','s|coat|#ffffff||glasses','eyeChart glasses eyeDrops','Он проверяет зрение, лечит болезни глаз и подбирает очки.','Его работа помогает людям хорошо видеть и беречь глаза.','окулист офтальмолог глазной','doc');
+/* ---- Образование, наука, культура ---- */
+P('uchitel','учитель','edu','s|suit|#3d5a99||glasses','book chalkboard pointer','Он обучает детей, объясняет новые темы и проверяет задания.','Благодаря его труду дети получают знания и учатся применять их в жизни.','учитель педагог преподаватель','teach');
+P('vospitatel','воспитатель','edu','l|tunic|#ff8fb1||','blocks ball pyramid','Она заботится о малышах в детском саду: играет, гуляет и занимается с ними.','Благодаря её работе дети растут дружными и умелыми, а родители могут спокойно работать.','воспитатель воспитательница','teach');
+P('bibliotekar','библиотекарь','edu','b|tunic|#8e6cc8||glasses','booksStack card stamp','Она выдаёт книги читателям, помогает выбрать нужную книгу и следит за порядком в библиотеке.','Благодаря её работе люди могут читать книги и узнавать много нового.','библиотекарь библиотекарша');
+P('uchenyi','учёный','edu','s|coat|#ffffff||glasses','microscope flask notebook','Он проводит опыты и исследования, делает научные открытия.','Благодаря его открытиям появляются новые лекарства, машины и знания о мире.','учёный ученый исследователь научный','sci');
+P('arheolog','археолог','edu','s|tunic|#c9a26b|straw|','shovel artBrush amphora','Он ведёт раскопки и находит предметы, которыми пользовались люди в древности.','Благодаря его работе мы узнаём историю своей страны и всего человечества.','археолог');
+P('hudozhnik','художник','edu','s|tunic|#5b8def|beret||#e5484d','palette artBrush easel','Он рисует картины красками и карандашами.','Его картины украшают жизнь, радуют людей и учат видеть красоту.','художник живописец','art');
+P('muzykant','музыкант','edu','s|suit|#2a3350||bowtie','violin guitar notes','Он играет на музыкальных инструментах и исполняет музыку.','Его музыка поднимает людям настроение и дарит радость.','музыкант скрипач гитарист','mus');
+P('dirizher','дирижёр','edu','s|suit|#1f1a17||bowtie','baton musicStand notes','Он руководит оркестром: показывает музыкантам, когда и как играть.','Благодаря его работе оркестр звучит слаженно и красиво, а слушатели наслаждаются музыкой.','дирижёр дирижер','mus');
+P('akter','актёр','edu','s|tunic|#c0392b||','masks crown scroll','Он играет роли в театре и кино, учит текст роли и выступает перед зрителями.','Его игра радует людей, заставляет задуматься и учит отличать добро от зла.','актёр актер артист');
+P('pisatel','писатель','edu','s|suit|#6b4f8a||glasses','quill inkpot manuscript','Он сочиняет рассказы, сказки, стихи и романы.','Его книги развивают фантазию, учат доброте и помогают узнавать мир.','писатель автор поэт','write');
+P('fotograf','фотограф','edu','l|tunic|#2fb39a||','camera tripod flash','Она фотографирует людей, природу и важные события.','Благодаря её работе у людей остаются красивые снимки и память о важных моментах жизни.','фотограф фотографиня','photo');
+P('ekskursovod','экскурсовод','edu','l|suit|#e0633a||scarfN','flagGuide map microphone','Она проводит экскурсии и рассказывает о музеях, памятниках и истории города.','Благодаря её рассказам люди узнают много интересного о своей стране и её истории.','экскурсовод гид');
+P('horeograf','хореограф','edu','b|tunic|#ff6fa3||','pointe notes mirror','Она ставит танцы и учит людей красиво двигаться под музыку.','Благодаря её работе люди укрепляют здоровье и радуют зрителей своими танцами.','хореограф балетмейстер танц');
+P('skulptor','скульптор','edu','s|apron|#8f9bb3|beret||#3b78c3','chisel mallet bust','Он создаёт скульптуры и памятники из камня, глины, дерева и металла.','Его работы украшают города и напоминают людям о важных событиях и героях.','скульптор ваятель','art');
+P('kinooperator','кинооператор','edu','s|tunic|#34405e|cap||#e5484d','movieCamera clapper tripod','Он снимает фильмы, мультфильмы и телепередачи на кинокамеру.','Благодаря его работе люди смотрят интересные фильмы и передачи.','оператор кинооператор','photo');
+/* ---- Безопасность ---- */
+P('pozharnyi','пожарный','safe','s|uniform|#3a3f4a|fire|','hose extinguisher axe','Он тушит пожары и спасает людей из горящих зданий.','Его работа помогает сохранять жизнь людей и защищать их имущество.','пожарный огнеборец пожарник','fire');
+P('policeiskii','полицейский','safe','s|uniform|#2f4a7a|police|badge|#2f4a7a','handcuffs radio badgeT','Он охраняет порядок на улицах, ловит преступников и помогает людям в беде.','Благодаря его работе люди живут спокойно и безопасно.','полицейский полиция полицейская','pol');
+P('gibdd','инспектор ГИБДД','safe','s|vest|#c8f040|police||#2f4a7a','jezl whistle speedRadar','Он следит за порядком на дорогах, регулирует движение и проверяет, соблюдают ли водители правила.','Его работа помогает избежать аварий и сохранить жизнь водителям и пешеходам.','гибдд гаи дпс инспектор регулировщик','pol');
+P('spasatel','спасатель','safe','s|uniform|#f26b1d|hard||#ffffff','lifebuoy rope firstAid','Он спасает людей при авариях, наводнениях, землетрясениях и других бедствиях.','Его работа сохраняет жизни людей в опасных ситуациях.','спасатель мчс','fire');
+P('voennyi','военнослужащий','safe','s|uniform|#5b6b3a|mil|','binoculars compass map','Он охраняет границы нашей страны, учится защищать Родину и всегда готов прийти на помощь.','Благодаря его службе наша страна живёт в мире и безопасности.','военнослужащий военный солдат офицер воин защитник пограничник');
+P('kinolog','кинолог','safe','s|uniform|#3b5f8a|cap||#3b5f8a','dog leash bowl','Он дрессирует служебных собак и вместе с ними ищет потерявшихся людей и опасные предметы.','Благодаря его работе собаки помогают спасать людей и охранять порядок.','кинолог дрессировщик собаковод');
+P('vodolaz','водолаз','safe','s|uniform|#1e3a5f|diver|','divingMask flippers oxygenTank','Он работает под водой: осматривает и ремонтирует корабли и мосты, спасает людей.','Его работа помогает чинить подводные сооружения и спасать утопающих.','водолаз дайвер');
+/* ---- Строительство ---- */
+P('stroitel','строитель','build','s|vest|#ff7a1a|hard|','hammer trowel level','Он возводит дома, школы, мосты и дороги.','Благодаря его труду у людей есть удобное жильё и нужные здания в городе.','строитель','build');
+P('kamenshik','каменщик','build','s|overall|#3d6fb0|hard||#ffffff','brick trowel bucket','Он кладёт стены из кирпича и камня, скрепляя их раствором.','Благодаря его работе дома получаются крепкими и тёплыми.','каменщик','build');
+P('malyar','маляр','build','s|overall|#ffffff|cap||#3b78c3','roller paintBrush paintBucket','Он красит стены, потолки, окна и двери.','Благодаря его работе дома становятся красивыми и уютными, а стены защищены от сырости.','маляр','build');
+P('shtukatur','штукатур','build','b|overall|#7f8fa6|scarf||#ff6fa3','spatula float bucket','Она выравнивает стены и потолки, покрывает их штукатуркой.','Благодаря её работе стены становятся ровными и гладкими, их можно красить и оклеивать обоями.','штукатур штукатурщица','build');
+P('plotnik','плотник','build','s|tunic|#c0392b|cap||#4f7a3a','axe saw log','Он строит деревянные дома, бани, заборы и мосты.','Благодаря его работе у людей есть тёплые и красивые деревянные постройки.','плотник','wood');
+P('stolyar','столяр','build','s|apron|#4f7a3a||','rubanok chisel chair','Он делает из дерева мебель, окна, двери и другие изделия.','Благодаря его работе в домах есть удобная и красивая мебель.','столяр краснодеревщик','wood');
+P('elektrik','электрик','build','s|overall|#2f5ea8|hard||#ffffff','pliers screwdriver bulb','Он проводит электричество в дома, ремонтирует проводку и розетки.','Благодаря его работе в домах есть свет, а электроприборы работают безопасно.','электрик электромонтёр электромонтер');
+P('santehnik','сантехник','build','s|overall|#e0633a|cap||#e0633a','pipeWrench plunger pipe','Он устанавливает и ремонтирует трубы, краны, раковины и ванны.','Благодаря его работе в домах есть вода и тепло, всё исправно работает.','сантехник водопроводчик');
+P('svarshik','сварщик','build','s|uniform|#355c7d|weld|','weldMask electrode gloveW','Он соединяет металлические детали с помощью сварочного аппарата.','Благодаря его работе строят мосты, корабли, трубопроводы и машины.','сварщик электросварщик');
+P('slesar','слесарь','build','s|overall|#4d6a8a||','file vise wrench','Он изготавливает и ремонтирует металлические детали, замки и механизмы.','Благодаря его работе машины и механизмы исправно работают.','слесарь','metal');
+P('kranovshik','крановщик','build','s|vest|#ff7a1a|hard||#ffffff','crane hook radio','Он управляет подъёмным краном и поднимает тяжёлые грузы на высоту.','Благодаря его работе быстро строятся высокие дома и разгружаются корабли.','крановщик машинист крана','build');
+P('arhitektor','архитектор','build','l|suit|#2a3350||glasses','blueprint dividers triangle','Она придумывает и чертит проекты домов, школ, театров и целых улиц.','Благодаря её работе города становятся красивыми и удобными для жизни.','архитектор','eng');
+P('inzhener','инженер','build','s|suit|#3d5a99|hard||#ffffff','gear caliper laptop','Он проектирует машины, приборы и сооружения и следит за их работой.','Благодаря его работе появляются новая техника, станки и надёжные постройки.','инженер конструктор','eng');
+P('krovelshik','кровельщик','build','s|overall|#8a3b2a|hard|','tiles hammer ladder','Он покрывает крыши домов черепицей, железом и другими материалами.','Благодаря его работе в домах сухо и тепло, их не заливает дождём.','кровельщик','build');
+P('dorozhnik','дорожный рабочий','build','s|vest|#ff7a1a|hard||#ff7a1a','cone shovel roadSign','Он строит и ремонтирует дороги: укладывает асфальт и ставит дорожные знаки.','Благодаря его работе по дорогам удобно и безопасно ездить.','дорожный дорожник асфальтировщик','build');
+/* ---- Транспорт ---- */
+P('voditel','водитель','trans','s|tunic|#3b78c3|cap||#e5484d','steering car key','Он управляет автомобилем и перевозит людей или грузы.','Благодаря его работе люди и товары быстро попадают туда, куда нужно.','водитель шофёр шофер таксист','drive');
+P('voditelBus','водитель автобуса','trans','s|uniform|#2f6b4f|cap||#2f6b4f','bus steering ticket','Он водит автобус по маршруту и делает остановки, чтобы пассажиры могли выйти и войти.','Благодаря его работе люди вовремя добираются до работы, школы и дома.','водитель автобус шофёр шофер','drive');
+P('mashinist','машинист поезда','trans','s|uniform|#1e3a5f|police||#1e3a5f','train semaphore lantern','Он управляет поездом и следит за сигналами светофоров на железной дороге.','Благодаря его работе люди и грузы перевозятся на большие расстояния.','машинист железнодорожник');
+P('letchik','лётчик','trans','s|uniform|#1e3a5f|pilot|headset','airplane headset compass','Он управляет самолётом и перевозит пассажиров и грузы по воздуху.','Благодаря его работе люди быстро добираются в далёкие города и страны.','лётчик летчик пилот авиатор','air');
+P('stuardessa','стюардесса (бортпроводник)','trans','b|uniform|#2f5ea8||scarfN','cupTea lifeVest airplane','Она встречает пассажиров в самолёте, рассказывает о правилах безопасности и угощает напитками.','Благодаря её заботе пассажиры летят спокойно, удобно и безопасно.','стюардесса бортпроводник бортпроводница','air');
+P('moryak','моряк','trans','s|uniform|#ffffff|sailor|','anchor rope lifebuoy','Он работает на корабле: следит за его исправностью, управляет механизмами и несёт вахту.','Благодаря его работе по морям и рекам перевозят людей и грузы.','моряк матрос','sea');
+P('kapitan','капитан корабля','trans','s|suit|#1e3a5f|captain|','helm spyglass anchor','Он командует кораблём и экипажем, прокладывает курс и отвечает за безопасность.','Благодаря его работе корабли благополучно доставляют пассажиров и грузы.','капитан','sea');
+P('avtomehanik','автомеханик','trans','s|overall|#3b5f8a|cap||#3b5f8a','wrench jack tire','Он ремонтирует автомобили: находит неисправности и заменяет детали.','Благодаря его работе машины ездят исправно и безопасно.','автомеханик механик автослесарь','metal');
+P('kosmonavt','космонавт','trans','s|space|#ffffff|space|','rocket satellite foodTube','Он летает в космос, проводит там опыты и исследования.','Благодаря его работе люди узнают больше о космосе и Земле, появляются спутниковая связь и новые открытия.','космонавт астронавт');
+/* ---- Сфера обслуживания ---- */
+P('povar','повар','serv','s|coat|#ffffff|chef|','pot pan ladle','Он готовит вкусную и полезную еду, составляет меню и следит за свежестью продуктов.','Он кормит людей, чтобы они были сытыми и полными сил.','повар кулинар','cook');
+P('pekar','пекарь','serv','s|apron|#f0d9b5|chef|','bread rollingPin flour','Он замешивает тесто и выпекает хлеб, батоны и булочки.','Благодаря его работе у людей на столе всегда есть свежий хлеб.','пекарь хлебопёк хлебопек','cook');
+P('konditer','кондитер','serv','b|coat|#ffd1e3|chef|','cake pipingBag whisk','Она печёт торты, пирожные и печенье и красиво их украшает.','Благодаря её работе у людей есть сладости к праздникам.','кондитер','cook');
+P('prodavec','продавец','serv','l|apron|#2fb39a||','scales basketFood priceTag','Она продаёт товары, помогает покупателям выбрать нужную вещь.','Благодаря её работе люди могут купить продукты, одежду и всё необходимое.','продавец продавщица','shop');
+P('kassir','кассир','serv','b|uniform|#e0633a||','register coins scanner','Она принимает деньги за покупки, пробивает чеки и выдаёт сдачу.','Благодаря её работе покупатели быстро и правильно оплачивают товары.','кассир кассирша','shop');
+P('oficiant','официант','serv','s|suit|#1f1a17||bowtie','tray menu notepad','Он принимает заказы, приносит посетителям блюда и напитки.','Благодаря его работе людям приятно и удобно отдыхать в кафе и ресторанах.','официант официантка');
+P('parikmaher','парикмахер','serv','l|tunic|#8e6cc8||','scissors comb hairdryer','Она стрижёт, моет и укладывает волосы, делает причёски.','Благодаря её работе люди выглядят красиво и аккуратно.','парикмахер стилист');
+P('portnoi','портной','serv','s|suit|#6b4f8a||tape','tape needleThread mannequin','Он снимает мерки, кроит ткань и шьёт одежду по фигуре человека.','Благодаря его работе люди носят удобную и красивую одежду.','портной закройщик','sew');
+P('shveya','швея','serv','b|tunic|#ff8fb1||','sewingMachine spool thimble','Она шьёт одежду, постельное бельё и другие изделия на швейной машине.','Благодаря её работе у людей есть одежда и нужные вещи из ткани.','швея швеи швею швейный','sew');
+P('sapozhnik','сапожник','serv','s|apron|#8a5a3b||','boot awl hammer','Он шьёт и ремонтирует обувь: ставит набойки, заменяет подошвы.','Благодаря его работе люди дольше носят обувь и ходят в удобной обуви.','сапожник обувщик');
+P('pochtalon','почтальон','serv','l|uniform|#2f5ea8|cap||#2f5ea8','envelope mailBag newspaper','Она разносит письма, газеты, журналы и посылки.','Благодаря её работе люди получают весточки от родных и нужные им вещи.','почтальон почтальонка','post');
+P('kurer','курьер','serv','s|tunic|#ffb020|cap||#ffb020','parcel bike phone','Он быстро доставляет посылки, документы и еду прямо к двери.','Благодаря его работе люди экономят время и получают покупки на дом.','курьер доставщик','post');
+P('dvornik','дворник','serv','s|vest|#ff7a1a|cap||#ff7a1a','broom shovelSnow rake','Он подметает улицы, убирает мусор, листья и снег.','Благодаря его работе на улицах чисто, красиво и безопасно ходить.','дворник уборщик');
+P('chasovshik','часовщик','serv','s|apron|#4d6a8a||glasses','watch loupe tweezers','Он ремонтирует часы: чистит механизм и заменяет мелкие детали.','Благодаря его работе часы идут точно, и люди не опаздывают.','часовщик часовой','jew');
+P('yuvelir','ювелир','serv','b|apron|#3d5a99||glasses','ring gem loupe','Она изготавливает украшения из золота, серебра и драгоценных камней.','Благодаря её работе у людей есть красивые украшения и подарки.','ювелир','jew');
+P('modeler','модельер','serv','l|suit|#c0392b||','sketchbook mannequin tape','Она придумывает новые модели одежды и рисует их эскизы.','Благодаря её работе люди носят модную, удобную и красивую одежду.','модельер дизайнер','sew');
+/* ---- Сельское хозяйство и природа ---- */
+P('fermer','фермер','agro','s|overall|#3d6fb0|straw|','pitchfork cow wheat','Он выращивает зерно и овощи, разводит скот на своей ферме.','Благодаря его работе у людей есть молоко, мясо, овощи и хлеб.','фермер','farm');
+P('agronom','агроном','agro','l|tunic|#4f7a3a|straw|','sprout loupe notebook','Она изучает почву и растения, решает, когда сеять и как защитить урожай от вредителей.','Благодаря её работе на полях вырастает богатый урожай.','агроном','farm');
+P('traktorist','тракторист','agro','s|overall|#2f6b4f|cap||#2f6b4f','tractor plow canister','Он управляет трактором: пашет землю, сеет и перевозит грузы.','Благодаря его работе поля обрабатываются быстро и вырастает хороший урожай.','тракторист механизатор','farm');
+P('kombainer','комбайнёр','agro','s|overall|#d9472b|cap||#d9472b','combine wheat grain','Он управляет комбайном и убирает урожай зерна с полей.','Благодаря его работе у людей есть зерно, из которого пекут хлеб.','комбайнёр комбайнер механизатор','farm');
+P('sadovnik','садовник','agro','s|apron|#4f9a3a|straw|','shears wateringCan shovel','Он ухаживает за садом: сажает деревья и цветы, поливает и подрезает их.','Благодаря его работе сады и парки становятся красивыми, а у людей есть фрукты.','садовник садовод','garden');
+P('lesnik','лесник','agro','s|uniform|#4f6b3a|cap||#4f6b3a','tree binoculars birdhouse','Он охраняет лес, сажает молодые деревья и подкармливает зверей зимой.','Благодаря его работе лес остаётся здоровым и красивым, в нём живут звери и птицы.','лесник лесничий егерь');
+P('pchelovod','пчеловод','agro','s|tunic|#f2f2f2|bee|','hive honeyJar smoker','Он ухаживает за пчёлами и собирает мёд.','Благодаря его работе у людей есть полезный мёд, а пчёлы опыляют растения.','пчеловод пасечник');
+P('rybak','рыбак','agro','s|overall|#e0b23a|cap||#3b78c3','fishingRod fish net','Он ловит рыбу удочкой или сетями.','Благодаря его работе у людей на столе есть полезная и вкусная рыба.','рыбак рыболов');
+P('zhivotnovod','животновод','agro','s|overall|#7a5a3a|cap||#7a5a3a','cow milkBucket hay','Он ухаживает за коровами, свиньями и овцами: кормит, поит и чистит их.','Благодаря его работе у людей есть молоко, мясо, шерсть и яйца.','животновод скотовод доярка дояр','farm');
+P('zootehnik','зоотехник','agro','l|coat|#dff3e0||','sheep feedBag notebook','Она следит за здоровьем и питанием животных на ферме, составляет для них меню.','Благодаря её работе животные растут здоровыми и дают много продуктов.','зоотехник','farm');
+P('cvetovod','цветовод','agro','l|apron|#ff8fb1|straw|','flowerPot tulips wateringCan','Она выращивает цветы в теплицах, на клумбах и в горшках.','Благодаря её работе люди дарят друг другу цветы, а города становятся красивее.','цветовод флорист','garden');
+P('ekolog','эколог','agro','b|tunic|#4fa36b||','flask leaf recycleBin','Она изучает природу, проверяет чистоту воды, воздуха и почвы.','Благодаря её работе люди берегут природу и живут в чистом окружении.','эколог природовед','sci');
+/* ---- Производство и современные профессии ---- */
+P('tokar','токарь','prod','s|overall|#4d6a8a||glasses','lathe caliper bolt','Он вытачивает на токарном станке металлические детали для машин и механизмов.','Благодаря его работе на заводах собирают машины, станки и другую технику.','токарь','metal');
+P('kuznec','кузнец','prod','s|apron|#7a4a2a||','anvil tongs horseshoe','Он нагревает металл в горне и куёт из него подковы, решётки и инструменты.','Благодаря его работе у людей есть прочные металлические изделия и украшения.','кузнец');
+P('gonchar','гончар','prod','l|apron|#b8752f|scarf||#e5484d','potWheel jug clay','Она лепит из глины посуду на гончарном круге и обжигает её в печи.','Благодаря её работе у людей есть красивая и полезная посуда.','гончар гончарный');
+P('geolog','геолог','prod','s|tunic|#8a6d3b|cap||#8a6d3b','geoHammer crystal compass','Он ищет полезные ископаемые: нефть, газ, уголь, руду.','Благодаря его работе люди находят богатства недр, нужные для заводов и электростанций.','геолог');
+P('shahter','шахтёр','prod','s|overall|#3a3f4a|miner|','pickaxe coal mineCart','Он добывает под землёй уголь и руду.','Благодаря его работе работают электростанции и заводы, а в домах тепло и светло.','шахтёр шахтер горняк');
+P('metallurg','металлург','prod','s|uniform|#9a9fa8|hard||#c7d0e0','steelLadle ingot gloveW','Он выплавляет металл из руды в огромных печах.','Благодаря его работе есть металл для машин, мостов, кораблей и инструментов.','металлург сталевар');
+P('programmist','программист','prod','s|tunic|#3b78c3||glasses','codeScreen laptop mouse','Он пишет программы для компьютеров, телефонов и роботов.','Благодаря его работе работают сайты, игры, банкоматы и многие умные устройства.','программист разработчик айтишник');
+P('zhurnalist','журналист','prod','l|suit|#e0633a||','microphone notepad camera','Она собирает новости, берёт интервью и пишет статьи.','Благодаря её работе люди узнают о важных событиях в стране и мире.','журналист корреспондент репортёр репортер','write');
+P('meteorolog','метеоролог','prod','s|tunic|#3b9ac4||','weatherVane rainGauge thermo','Он наблюдает за погодой, измеряет температуру воздуха и количество осадков.','Благодаря его работе мы знаем прогноз погоды и можем подготовиться к дождю, снегу или буре.','метеоролог синоптик');
+P('trener','тренер','prod','s|tunic|#d9472b|cap||#d9472b','whistle stopwatch ball','Он учит спортсменов выполнять упражнения и готовит их к соревнованиям.','Благодаря его работе люди становятся сильными, здоровыми и побеждают на соревнованиях.','тренер инструктор физрук','sport');
+P('sportsmen','спортсмен','prod','s|tunic|#2fb39a||','cup medal sneakers','Он много тренируется и выступает на соревнованиях.','Его победы прославляют страну и вдохновляют людей заниматься спортом.','спортсмен атлет футболист','sport');
+P('laborant','лаборант','prod','b|coat|#ffffff||glasses','testTubes pipette petri','Она делает анализы и опыты в лаборатории.','Благодаря её работе врачи узнают, чем болен человек, а учёные проверяют свои открытия.','лаборант лаборантка','sci');
+L.forEach((p, i) => { p.n = i + 1; p.seed = (i * 7 + 3); });
+return L;
+})();
+
+</script>
+<script>
+/* Мир профессий: логика приложения */
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const PR = window.PROFS, T = ART.T, CATS = window.CATS, N = PR.length;
+const byId = Object.fromEntries(PR.map(p => [p.id, p]));
+document.getElementById('defs').innerHTML = ART.sprite();
+const SC = {}; const scene = p => SC[p.id] || (SC[p.id] = ART.scene(p));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+const tnames = p => p.tools.map(k => T[k][0]);
+const nameSent = p => `Это ${p.name}.`;
+const answerText = p => `${nameSent(p)} ${p.does} ${p.ben}`;
+const noPron = s => cap(s.replace(/^(Он|Она)\s/, ''));
+const LET = ['А', 'Б', 'В', 'Г'];
+const PRAISE = ['Отлично!', 'Молодец!', 'Верно!', 'Так держать!', 'Великолепно!', 'Умница!'];
+
+/* ---------- сохранение ---------- */
+const KEY = 'mir-professiy-vpr-2027';
+const DEF = { learned: [], later: [], mistakes: [], correct: 0, answered: 0, toolsCorrect: 0, stars: 0, best: null, tests: 0, name: '', sound: true, dipShown: false };
+let S;
+try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
+['learned', 'later', 'mistakes'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; S[k] = S[k].filter(id => byId[id]); });
+let storageOk = true;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOk = false; } };
+const addTo = (k, id) => { if (!S[k].includes(id)) S[k].push(id); };
+const remFrom = (k, id) => { S[k] = S[k].filter(x => x !== id); };
+
+/* ---------- звук, речь, уведомления ---------- */
+let AC = null;
+function beep(kind) {
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = kind === 'ok' ? [523, 659, 784] : kind === 'win' ? [523, 659, 784, 1047, 1319] : kind === 'tap' ? [700] : [330, 247];
+    notes.forEach((f, i) => {
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * .1;
+      o.type = kind === 'bad' ? 'triangle' : 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(kind === 'tap' ? .06 : .18, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .25);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + .3);
+    });
+  } catch (e) { }
+}
+const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+function speak(t) {
+  if (!canSpeak) { toast('Озвучивание не поддерживается в этом браузере'); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'ru-RU'; u.rate = .92;
+    const v = speechSynthesis.getVoices().find(v => /^ru/i.test(v.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { toast('Не удалось включить озвучивание'); }
+}
+let tt;
+function toast(m) { const el = $('#toast'); el.textContent = m; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => el.hidden = true, 2600); }
+const spkBtn = (txt, cls) => `<button class="btn ghost sm ${cls || ''}" type="button" data-say="${esc(txt)}">🔊 Озвучить</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speak(b.dataset.say); });
+
+/* ---------- конфетти ---------- */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#confetti'); c.hidden = false;
+  const W = c.width = innerWidth, H = c.height = innerHeight, ctx = c.getContext('2d');
+  const cols = ['#ffc727', '#ff5a5f', '#2867f0', '#22c55e', '#ff8fb1', '#5bc0eb', '#b57edc'];
+  const ps = Array.from({ length: 180 }, () => ({ x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * 5, vy: 2 + Math.random() * 4, w: 7 + Math.random() * 8, h: 9 + Math.random() * 10, c: pick(cols), a: Math.random() * 6, s: Math.random() < .3 }));
+  let t = 0;
+  (function f() {
+    ctx.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .04; p.a += .12; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; if (p.s) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 7); ctx.fill(); } else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.cos(p.a)); ctx.restore(); });
+    if (++t < 260) requestAnimationFrame(f); else { ctx.clearRect(0, 0, W, H); c.hidden = true; }
+  })();
+}
+
+/* ---------- модальное окно ---------- */
+let MK = '';
+function openModal(html, kind) { MK = kind || ''; $('#mbody').innerHTML = html; $('#modal').hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => $('#mx').focus(), 30); }
+function closeModal() { $('#modal').hidden = true; document.body.style.overflow = ''; MK = ''; try { canSpeak && speechSynthesis.cancel(); } catch (e) { } if (cur === 'study') renderGrid(); }
+$('#mx').onclick = closeModal;
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => {
+  if ($('#modal').hidden) return;
+  if (e.key === 'Escape') closeModal();
+  if (MK === 'card' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+    if (e.key === 'ArrowRight') { cardStep(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { cardStep(-1); e.preventDefault(); }
+  }
+});
+
+/* ---------- памятка ---------- */
+const memoHTML = () => $('#memoTpl').innerHTML;
+$$('.memo-slot').forEach(s => s.innerHTML = memoHTML());
+function openMemo() {
+  const p = byId.povar;
+  openModal(`<div class="mtext" style="padding:30px">${memoHTML()}
+  <h3>Пример хорошего ответа</h3>
+  <ol class="ans"><li><span class="q">Какая это профессия?</span><span class="a-name">${nameSent(p)}</span></li><li><span class="q">Что делает представитель профессии?</span><span class="a-do">${p.does}</span></li><li><span class="q">Какую пользу приносит людям и обществу?</span><span class="a-ben">${p.ben}</span></li></ol>
+  <p class="note">Советы: пиши полными предложениями; называй 2–3 дела, которые выполняет человек; объясняй пользу для людей словами «помогает», «благодаря», «чтобы».</p>
+  <div class="mbtns">${spkBtn('Памятка. Запомни три главных вопроса. Кто это? Что он делает? Какую пользу приносит его труд? Пример: ' + answerText(p))}</div></div>`, 'memo');
+}
+$('#bMemo').onclick = openMemo;
+
+/* ---------- верхние кнопки ---------- */
+function soundUI() { const b = $('#bSound'); b.setAttribute('aria-pressed', S.sound); b.querySelector('span').textContent = S.sound ? 'Звуки: вкл.' : 'Звуки: выкл.'; b.querySelector('#sw').style.display = S.sound ? '' : 'none'; }
+$('#bSound').onclick = () => { S.sound = !S.sound; save(); soundUI(); beep('tap'); };
+soundUI();
+$('#bFull').onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    else toast('Полноэкранный режим недоступен в этом окне');
+  } catch (e) { toast('Полноэкранный режим недоступен в этом окне. Откройте тренажёр в отдельной вкладке.'); }
+};
+$('#bRandom').onclick = () => { if (cur !== 'study') location.hash = 'study'; const L = filtered(); const p = pick(L.length ? L : PR); openCard(p.id, false); };
+$('#collage').innerHTML = ['pozharnyi', 'povar', 'kosmonavt'].map(id => `<div class="ph c-${byId[id].cat}">${scene(byId[id])}</div>`).join('') + '<div class="q">Кто это?</div>';
+
+/* ---------- вкладки ---------- */
+const VIEWS = ['study', 'guess', 'test', 'success'];
+let cur = 'study';
+function show(v) {
+  if (!VIEWS.includes(v)) v = 'study';
+  cur = v;
+  VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; $('#tab-' + x).setAttribute('aria-selected', x === v); });
+  if (v === 'study') renderStudy();
+  if (v === 'guess') { if (!G.q) nextQ(); else renderGuess(); }
+  if (v === 'test') renderTest();
+  if (v === 'success') renderSuccess();
+  memoBtn();
+}
+function memoBtn() { $('#bMemo').hidden = (X.state === 'run'); }
+$$('.tab').forEach(b => b.onclick = () => { if (location.hash === '#' + b.dataset.v) show(b.dataset.v); else location.hash = b.dataset.v; });
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+/* =========================================================
+   ИЗУЧАЕМ ПРОФЕССИИ
+   ========================================================= */
+const F = { cat: 'all', q: '', mode: 'all' };
+const norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9\s-]/g, ' ').replace(/\s+/g, ' ');
+function filtered() {
+  const q = norm(F.q).trim();
+  return PR.filter(p => (F.cat === 'all' || p.cat === F.cat)
+    && (F.mode === 'all' || (F.mode === 'new' && !S.learned.includes(p.id)) || (F.mode === 'later' && S.later.includes(p.id)) || (F.mode === 'learned' && S.learned.includes(p.id)))
+    && (!q || norm(p.name + ' ' + tnames(p).join(' ') + ' ' + p.k.join(' ')).includes(q)));
+}
+function renderStudy() {
+  $('#cats').innerHTML = [['all', 'Все профессии', N]].concat(Object.keys(CATS).map(k => [k, CATS[k], PR.filter(p => p.cat === k).length]))
+    .map(([k, t, n]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${F.cat === k}">${t} <small>${n}</small></button>`).join('');
+  $('#modes').innerHTML = [['all', 'Все карточки'], ['new', 'Только неизученные'], ['later', 'Повторить позже (' + S.later.length + ')'], ['learned', 'Изученные']]
+    .map(([k, t]) => `<button class="chip" type="button" data-mode="${k}" aria-pressed="${F.mode === k}">${t}</button>`).join('');
+  renderGrid();
+}
+function renderGrid() {
+  const L = filtered(), n = S.learned.length;
+  $('#cnt').textContent = `Изучено ${n} из ${N}`;
+  $('#cntBar').style.width = (n / N * 100) + '%';
+  $('#grid').innerHTML = L.length ? L.map(p => {
+    const lr = S.learned.includes(p.id), lt = S.later.includes(p.id);
+    return `<article class="card"><button class="pic c-${p.cat}" type="button" data-open="${p.id}" aria-label="Карточка № ${p.n}: кто это?">${scene(p)}<span class="num">${p.n}</span>${lr ? '<span class="flag">★ Изучено</span>' : lt ? '<span class="flag lat">Повторить</span>' : ''}</button>
+    <div class="cb"><b>Кто это?</b><button class="btn sm sun" type="button" data-open="${p.id}" data-ans="1">Узнать ответ</button></div></article>`;
+  }).join('') : `<div class="empty">Ничего не найдено. ${F.mode === 'new' ? 'Похоже, ты изучил все карточки этого раздела!' : 'Попробуй изменить поиск или фильтр.'}</div>`;
+}
+$('#cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (b) { F.cat = b.dataset.cat; renderStudy(); } };
+$('#modes').onclick = e => { const b = e.target.closest('[data-mode]'); if (b) { F.mode = b.dataset.mode; renderStudy(); } };
+$('#q').oninput = e => { F.q = e.target.value; renderGrid(); };
+$('#grid').onclick = e => { const b = e.target.closest('[data-open]'); if (b) { beep('tap'); openCard(b.dataset.open, !!b.dataset.ans); } };
+
+const M = { list: [], i: 0, show: false };
+function openCard(id, showAns) {
+  M.list = filtered().map(p => p.id);
+  if (!M.list.includes(id)) M.list = PR.map(p => p.id);
+  M.i = M.list.indexOf(id); M.show = !!showAns;
+  openModal('', 'card'); renderCard();
+}
+function cardStep(d) { M.i = (M.i + d + M.list.length) % M.list.length; M.show = false; renderCard(); }
+function renderCard() {
+  const p = byId[M.list[M.i]], lr = S.learned.includes(p.id), lt = S.later.includes(p.id);
+  const sayAns = answerText(p) + ' Предметы и инструменты: ' + tnames(p).join(', ') + '.';
+  $('#mbody').innerHTML = `<div class="mcard">
+   <div class="mpic c-${p.cat}">${scene(p)}<span class="num">№ ${p.n}</span></div>
+   <div class="mtext">
+    <p class="mcat">${CATS[p.cat]}${lr ? ' • <span style="color:#22a356">★ изучено</span>' : ''}${lt ? ' • <span style="color:#ff5a5f">повторить позже</span>' : ''}</p>
+    <h2>${M.show ? cap(p.name) : 'Кто это?'}</h2>
+    ${M.show ? `<ol class="ans">
+      <li><span class="q">Какая это профессия?</span><span class="a-name">${nameSent(p)}</span></li>
+      <li><span class="q">Что делает представитель этой профессии?</span><span class="a-do">${p.does}</span></li>
+      <li><span class="q">Какую пользу он приносит людям и обществу?</span><span class="a-ben">${p.ben}</span></li></ol>
+      <div class="tline"><b>Предметы и инструменты:</b>${p.tools.map(k => `<span class="tchip">${ART.icon(k)}${T[k][0]}</span>`).join('')}</div>`
+      : `<p class="think">Рассмотри человека, его одежду и предметы рядом. Ответь вслух на три вопроса: <b style="color:var(--name)">Кто это?</b> <b style="color:var(--do)">Что он делает?</b> <b style="color:var(--ben)">Какую пользу приносит?</b> Потом проверь себя.</p>`}
+    <div class="mbtns">
+      ${M.show ? '<button class="btn ghost" type="button" id="cHide">Скрыть ответ</button>' : '<button class="btn sun" type="button" id="cShow">Показать ответ</button>'}
+      ${spkBtn(M.show ? sayAns : 'Кто это? Рассмотри картинку и подумай, какая это профессия, что делает этот человек и какую пользу он приносит людям.')}
+      <button class="btn green" type="button" id="cGot">Я запомнил!</button>
+      <button class="btn coral" type="button" id="cLater">Повторить позже</button>
+    </div>
+    <div class="mnav"><button class="btn ghost sm" type="button" id="cPrev">← Предыдущая профессия</button><span>${M.i + 1} / ${M.list.length}</span><button class="btn ghost sm" type="button" id="cNext">Следующая профессия →</button></div>
+   </div></div>`;
+  const sh = $('#cShow'), hd = $('#cHide');
+  if (sh) sh.onclick = () => { M.show = true; beep('tap'); renderCard(); };
+  if (hd) hd.onclick = () => { M.show = false; renderCard(); };
+  $('#cPrev').onclick = () => cardStep(-1);
+  $('#cNext').onclick = () => cardStep(1);
+  $('#cGot').onclick = () => {
+    const was = S.learned.includes(p.id);
+    addTo('learned', p.id); remFrom('later', p.id); if (!was) S.stars++; save(); beep('ok');
+    toast(was ? 'Эта профессия уже изучена' : pick(PRAISE) + ' +1 звезда');
+    if (!was && S.learned.length === N) { confetti(); beep('win'); toast('Ты изучил все профессии! Пройди итоговый тест, чтобы получить диплом.'); }
+    cardStep(1);
+  };
+  $('#cLater').onclick = () => { addTo('later', p.id); remFrom('learned', p.id); save(); toast('Карточка добавлена в «Повторить позже»'); cardStep(1); };
+}
+
+/* =========================================================
+   УГАДАЙ ПРОФЕССИЮ
+   ========================================================= */
+const TYPES = [['mix', 'Вперемешку'], ['pic', '1. Кто на картинке?'], ['tools', '2. Чьи это инструменты?'], ['odd', '3. Найди лишний предмет'], ['match', '4. Соедини профессию и инструмент'], ['does', '5. Кто какую работу выполняет?'], ['ben', '6. Какую пользу приносит профессия?']];
+const TLABEL = Object.fromEntries(TYPES);
+const G = { type: 'mix', pool: 'all', q: null, total: 0, right: 0, streak: 0, recent: [] };
+function distract(p, n, ok) {
+  const usedG = new Set([p.g]), names = new Set([p.name]), out = [];
+  for (const q of shuffle(PR)) {
+    if (out.length >= n) break;
+    if (usedG.has(q.g) || names.has(q.name) || (ok && !ok(q))) continue;
+    out.push(q); usedG.add(q.g); names.add(q.name);
+  }
+  return out;
+}
+function build(type, p) {
+  const q = { type, p, tries: 0, wrong: new Set(), done: false, res: '' };
+  if (type === 'pic') {
+    q.title = 'Кто изображён на картинке?';
+    q.vis = `<div class="qpic c-${p.cat}">${scene(p)}</div>`;
+    q.opts = shuffle([p, ...distract(p, 3)]).map(o => ({ key: o.id, html: cap(o.name) }));
+    q.correct = p.id;
+    q.hint = `Подсказка: посмотри на предметы — ${tnames(p).join(', ')}. Это профессия из раздела «${CATS[p.cat]}».`;
+  } else if (type === 'tools') {
+    q.title = 'Чьи это инструменты?';
+    q.vis = `<div class="qtools">${p.tools.map(k => `<div><div class="tb">${ART.icon(k)}</div><div class="tn">${T[k][0]}</div></div>`).join('')}</div>`;
+    q.opts = shuffle([p, ...distract(p, 3, o => !o.tools.some(t => p.tools.includes(t)))]).map(o => ({ key: o.id, html: cap(o.name) }));
+    q.correct = p.id;
+    q.hint = `Подсказка: представь, где нужны все три предмета сразу. Это профессия из раздела «${CATS[p.cat]}».`;
+  } else if (type === 'odd') {
+    const other = distract(p, 1, o => o.cat !== p.cat && o.tools.some(t => !p.tools.includes(t)))[0];
+    const odd = shuffle(other.tools).find(t => !p.tools.includes(t));
+    q.title = 'Найди лишний предмет';
+    q.sub = 'Три предмета нужны людям одной профессии, а один — лишний.';
+    q.items = shuffle([...p.tools.slice(0, 3), odd]);
+    q.correct = odd; q.other = other;
+    q.hint = `Подсказка: три предмета нужны в работе человека из раздела «${CATS[p.cat]}». Какой предмет туда не подходит?`;
+  } else if (type === 'match') {
+    const picks = [], usedG = new Set(), chosen = [];
+    for (const o of [p, ...shuffle(PR)]) {
+      if (picks.length >= 4) break;
+      if (usedG.has(o.g) || chosen.some(c => o.tools.includes(c))) continue;
+      const t = shuffle(o.tools).find(t => !picks.some(x => x.o.tools.includes(t)));
+      if (!t) continue;
+      picks.push({ o, t }); usedG.add(o.g); chosen.push(t);
+    }
+    q.title = 'Соедини профессию и инструмент';
+    q.sub = 'Нажми на предмет, а потом на профессию, которой он нужен.';
+    q.pairs = picks; q.L = shuffle(picks.map(x => x.t)); q.R = shuffle(picks.map(x => x.o.id));
+    q.done2 = new Set(); q.selT = null; q.selN = null; q.errors = 0; q.flash = null;
+  } else if (type === 'does') {
+    q.title = `Какую работу выполняет ${p.name}?`;
+    q.vis = `<div class="qpic c-${p.cat}">${scene(p)}</div>`;
+    q.opts = shuffle([p, ...distract(p, 3)]).map(o => ({ key: o.id, html: noPron(o.does), long: 1 }));
+    q.correct = p.id;
+    q.hint = `Подсказка: вспомни предметы этой профессии — ${tnames(p).join(', ')}. Для чего они нужны?`;
+  } else {
+    q.title = `Какую пользу людям приносит ${p.name}?`;
+    q.vis = `<div class="qpic c-${p.cat}">${scene(p)}</div>`;
+    q.opts = shuffle([p, ...distract(p, 3)]).map(o => ({ key: o.id, html: o.ben, long: 1 }));
+    q.correct = p.id;
+    q.hint = `Подсказка: ${p.does} Чем такая работа помогает людям?`;
+  }
+  return q;
+}
+function gPool() {
+  if (G.pool === 'new') { const L = PR.filter(p => !S.learned.includes(p.id)); return L.length ? L : null; }
+  if (G.pool === 'mist') { const L = PR.filter(p => S.mistakes.includes(p.id)); return L.length ? L : null; }
+  return PR;
+}
+function nextQ() {
+  let L = gPool();
+  if (!L) { toast(G.pool === 'mist' ? 'Ошибок пока нет — молодец! Задания из всех профессий.' : 'Все профессии изучены! Задания из всех профессий.'); G.pool = 'all'; L = PR; }
+  let cand = L.filter(p => !G.recent.includes(p.id)); if (!cand.length) cand = L;
+  const p = pick(cand);
+  G.recent.push(p.id); if (G.recent.length > Math.min(12, L.length - 1)) G.recent.shift();
+  const type = G.type === 'mix' ? pick(['pic', 'tools', 'odd', 'match', 'does', 'ben']) : G.type;
+  G.q = build(type, p);
+  renderGuess();
+}
+function finishQ(ok, res) {
+  const q = G.q; q.done = true; q.res = res;
+  G.total++; S.answered++;
+  if (ok) {
+    G.right++; G.streak++; S.correct++; S.stars++;
+    if (['tools', 'odd', 'match'].includes(q.type)) S.toolsCorrect++;
+    remFrom('mistakes', q.p.id); beep('ok');
+    if (G.streak > 0 && G.streak % 5 === 0) { confetti(); toast(`Серия из ${G.streak} верных ответов!`); }
+  } else { G.streak = 0; addTo('mistakes', q.p.id); }
+  save();
+}
+function gAnswer(key) {
+  const q = G.q; if (q.done) return;
+  if (key === q.correct) { finishQ(q.tries === 0, q.tries === 0 ? 'ok' : 'ok2'); if (q.tries) beep('ok'); }
+  else {
+    q.tries++; q.wrong.add(key); beep('bad'); addTo('mistakes', q.p.id); save();
+    if (q.tries >= 2) finishQ(false, 'fail');
+  }
+  renderGuess();
+}
+function explainHTML(q) {
+  const p = q.p;
+  let ex = `<p><span class="a-name">${nameSent(p)}</span> <span class="a-do">${p.does}</span> <span class="a-ben">${p.ben}</span></p>`;
+  if (q.type === 'odd') ex = `<p>Лишний предмет — <b>${T[q.correct][0]}</b>. Он нужен в работе: <b>${q.other.name}</b>. Остальные предметы нужны в работе: <b>${p.name}</b>.</p>` + ex;
+  if (q.type === 'match') ex = `<p>${q.pairs.map(x => `<b>${T[x.t][0]}</b> — ${x.o.name}`).join('; ')}.</p>`;
+  return ex;
+}
+function renderGuess() {
+  $('#gtypes').innerHTML = TYPES.map(([k, t]) => `<button class="chip" type="button" data-gt="${k}" aria-pressed="${G.type === k}">${t}</button>`).join('');
+  $('#gpool').innerHTML = [['all', 'Все профессии'], ['new', 'Только неизученные'], ['mist', 'Работа над ошибками (' + S.mistakes.length + ')']].map(([k, t]) => `<button class="chip" type="button" data-gp="${k}" aria-pressed="${G.pool === k}">${t}</button>`).join('');
+  $('#gstats').innerHTML = `<div class="stat"><b>${G.right}/${G.total}</b>верно</div><div class="stat"><b>${G.streak}</b>серия</div><div class="stat"><b>★ ${S.stars}</b>звёзды</div>`;
+  const q = G.q; if (!q) return;
+  let body = '';
+  if (q.type === 'odd') {
+    body = `<div class="oddgrid">${q.items.map(k => { const st = q.done && k === q.correct ? 'ok' : q.wrong.has(k) ? 'bad' : ''; return `<button class="odd ${st}" type="button" data-g="${k}" ${q.done || q.wrong.has(k) ? 'disabled' : ''}><span class="ic">${ART.icon(k)}</span>${T[k][0]}</button>`; }).join('')}</div>`;
+  } else if (q.type === 'match') {
+    const tOf = id => q.pairs.find(x => x.o.id === id).t;
+    body = `<div class="match"><div class="col">${q.L.map(t => `<button class="mt ${q.done2.has(t) ? 'done' : ''} ${q.selT === t ? 'sel' : ''} ${q.flash === t ? 'bad' : ''}" type="button" data-mt="${t}" ${q.done2.has(t) ? 'disabled' : ''} style="${q.done2.has(t) ? 'border-color:#22a356;background:#e3f8ea' : ''}"><span class="ic">${ART.icon(t)}</span>${T[t][0]}</button>`).join('')}</div>
+      <div class="col">${q.R.map(id => { const dn = q.done2.has(tOf(id)); return `<button class="mt ${q.selN === id ? 'sel' : ''} ${q.flash === id ? 'bad' : ''}" type="button" data-mn="${id}" ${dn ? 'disabled' : ''} style="justify-content:center;${dn ? 'border-color:#22a356;background:#e3f8ea' : ''}">${dn ? '✓ ' : ''}${cap(byId[id].name)}</button>`; }).join('')}</div></div>`;
+  } else {
+    body = `<div class="qbody">${q.vis}<div class="opts">${q.opts.map((o, i) => { const st = q.done && o.key === q.correct ? 'ok' : q.wrong.has(o.key) ? 'bad' : ''; return `<button class="opt ${o.long ? 'long' : ''} ${st}" type="button" data-g="${o.key}" ${q.done || q.wrong.has(o.key) ? 'disabled' : ''}><span class="L">${LET[i]}</span><span>${o.html}</span></button>`; }).join('')}</div></div>`;
+  }
+  let fb = '';
+  if (q.done) {
+    const head = q.res === 'ok' ? pick(PRAISE) : q.res === 'ok2' ? 'Верно, хоть и не с первой попытки!' : 'Ничего страшного!';
+    const cls = q.res === 'ok' ? 'good' : q.res === 'ok2' ? 'warn' : 'bad';
+    fb = `<div class="fb ${cls}"><h3>${head}</h3>${q.res === 'fail' ? '<p>Посмотри правильный ответ и запомни его. Эта профессия попала в «Работу над ошибками».</p>' : ''}${explainHTML(q)}
+      <div class="row"><button class="btn" type="button" id="gNext">Следующее задание →</button>${spkBtn(q.type === 'match' ? explainHTML(q).replace(/<[^>]+>/g, '') : answerText(q.p))}<button class="btn ghost" type="button" data-card="${q.p.id}">Открыть карточку</button></div></div>`;
+  } else if (q.tries > 0 || (q.type === 'match' && q.errors > 0 && q.flash)) {
+    fb = `<div class="fb warn"><h3>Подумай ещё раз!</h3><p>${q.hint || 'Этот предмет не подходит к этой профессии. Попробуй другую пару.'}</p></div>`;
+  }
+  const sayQ = q.title + '. ' + (q.sub || '') + (q.opts ? ' Варианты: ' + q.opts.map(o => o.html).join('; ') : '');
+  $('#gq').innerHTML = `<div class="qhead"><span class="qtype">${TLABEL[q.type]}</span>${spkBtn(sayQ)}</div><h3 class="qtitle">${q.title}</h3>${q.sub ? `<p class="note" style="margin:-6px 0 12px;font-size:16px">${q.sub}</p>` : ''}${body}${fb}`;
+  const nx = $('#gNext'); if (nx) nx.onclick = () => { beep('tap'); nextQ(); };
+}
+$('#gtypes').onclick = e => { const b = e.target.closest('[data-gt]'); if (b) { G.type = b.dataset.gt; nextQ(); } };
+$('#gpool').onclick = e => { const b = e.target.closest('[data-gp]'); if (b) { G.pool = b.dataset.gp; G.recent = []; nextQ(); } };
+$('#gq').onclick = e => {
+  const c = e.target.closest('[data-card]'); if (c) { openCard(c.dataset.card, true); return; }
+  const b = e.target.closest('[data-g]'); if (b && !b.disabled) { gAnswer(b.dataset.g); return; }
+  const q = G.q; if (!q || q.type !== 'match' || q.done) return;
+  const t = e.target.closest('[data-mt]'), n = e.target.closest('[data-mn]');
+  if (t && !t.disabled) { q.selT = t.dataset.mt; beep('tap'); }
+  if (n && !n.disabled) { q.selN = n.dataset.mn; beep('tap'); }
+  q.flash = null;
+  if (q.selT && q.selN) {
+    const pair = q.pairs.find(x => x.o.id === q.selN);
+    if (pair.t === q.selT) { q.done2.add(q.selT); beep('ok'); }
+    else { q.errors++; q.flash = q.selN; beep('bad'); addTo('mistakes', pair.o.id); save(); }
+    q.selT = null; q.selN = null;
+    if (q.done2.size === q.pairs.length) finishQ(q.errors === 0, q.errors === 0 ? 'ok' : 'ok2');
+  }
+  renderGuess();
+};
+
+/* =========================================================
+   ПРОВЕРКА ОТКРЫТЫХ ОТВЕТОВ (предварительная, по ключевым словам)
+   ========================================================= */
+const STOP = new Set('это эта этот для при как что они них его ее она они всегда много быстро очень можно может люди людей людям человек человека работа работе работы работу благодаря также свои своей своих которые который чтобы тоже есть было будет'.split(' '));
+const words = s => norm(s).split(' ').filter(w => w.length >= 3);
+const pref = w => w.length >= 7 ? w.slice(0, 5) : w.length >= 5 ? w.slice(0, w.length - 1) : w;
+function nameOk(p, a) {
+  const ws = words(a);
+  const keys = p.k.concat(p.name.split(/[\s()]+/)).map(norm).map(s => s.trim()).filter(s => s.length >= 3);
+  return keys.some(k => { const kp = k.length <= 4 ? k.slice(0, 3) : k.length <= 6 ? k.slice(0, k.length - 1) : k.slice(0, k.length - 2); return ws.some(w => w.startsWith(kp)); });
+}
+const GEN = ['помог', 'польз', 'нужн', 'благод', 'здоров', 'безопас', 'жизн', 'удобн', 'спаса', 'красив', 'радост', 'обществ', 'стран', 'чтобы', 'забот', 'защищ', 'сохран'];
+function textOk(a, sample, gen) {
+  const aw = words(a); if (aw.length < 3) return false;
+  const sw = words(sample).filter(w => w.length >= 4 && !STOP.has(w)).map(pref);
+  const hit = aw.some(w => { const pw = pref(w); return sw.some(s => s === pw || (s.length >= 4 && w.startsWith(s)) || (pw.length >= 4 && s.startsWith(pw))); });
+  if (!gen) return hit;
+  const g = GEN.filter(x => norm(a).includes(x)).length;
+  return hit || g >= 2;
+}
+const vprAuto = (p, a) => [nameOk(p, a[0]) ? 1 : 0, textOk(a[1], p.does, false) ? 1 : 0, textOk(a[2], p.ben, true) ? 1 : 0];
+const CRIT = ['Правильно названа профессия', 'Правильно описана деятельность', 'Объяснена польза труда'];
+function vprTaskHTML(t, idPrefix, readOnly) {
+  return `<p class="instr">Рассмотри фотографии. На них изображены представители разных профессий или предметы, которые они используют в своей работе. Выбери одну фотографию и ответь на вопросы.</p>
+  <div class="abv">${t.ps.map((p, i) => `<button class="ph3 ${i === t.tonly ? '' : 'c-' + p.cat}" type="button" data-ph="${i}" aria-pressed="${t.sel === i}" ${readOnly ? 'disabled' : ''} aria-label="Фотография ${LET[i]}">${i === t.tonly ? `<div class="tonly c-${p.cat}">${p.tools.map(k => ART.icon(k)).join('')}</div>` : scene(p)}<span class="lt">${LET[i]}</span></button>`).join('')}</div>
+  <p class="note" style="font-size:16px;margin:-4px 0 12px">${t.sel == null ? 'Нажми на фотографию, которую выбираешь.' : `Ты выбрал фотографию <b>${LET[t.sel]}</b>.`}</p>
+  <label class="fld">1. Какая профессия изображена на выбранной фотографии?<input id="${idPrefix}0" type="text" autocomplete="off" value="${esc(t.a[0])}" ${readOnly ? 'readonly' : ''}></label>
+  <label class="fld">2. Какую работу выполняет представитель этой профессии?<textarea id="${idPrefix}1" ${readOnly ? 'readonly' : ''}>${esc(t.a[1])}</textarea></label>
+  <label class="fld">3. Какую пользу его работа приносит людям и обществу?<textarea id="${idPrefix}2" ${readOnly ? 'readonly' : ''}>${esc(t.a[2])}</textarea></label>`;
+}
+function bindVpr(t, idPrefix, rerender) {
+  [0, 1, 2].forEach(i => { const el = $('#' + idPrefix + i); if (el) el.oninput = () => t.a[i] = el.value; });
+  $$('[data-ph]').forEach(b => b.onclick = () => { t.sel = +b.dataset.ph; beep('tap'); rerender(); });
+}
+function critHTML(t, tag, extra) {
+  const p = t.ps[t.sel];
+  return `<div class="crit">${CRIT.map((c, i) => `<div class="cr"><div>${c}<div class="auto">Предварительная проверка: ${t.auto[i] ? 'есть совпадение с образцом' : 'совпадений не найдено'}</div></div>
+    <div class="seg" role="group" aria-label="${c}"><button type="button" ${extra || ''} data-${tag}="${i}:1" aria-pressed="${t.self[i] === 1}">1 балл</button><button class="z" type="button" ${extra || ''} data-${tag}="${i}:0" aria-pressed="${t.self[i] === 0}">0</button></div></div>`).join('')}</div>
+    <div class="sample"><b>Образец ответа (фото ${LET[t.sel]}):</b><p style="margin:6px 0"><span class="a-name">${nameSent(p)}</span> <span class="a-do">${p.does}</span> <span class="a-ben">${p.ben}</span></p>
+    <p class="note">Проверка по ключевым словам — только подсказка. Сравни свой ответ с образцом и сам исправь баллы, если нужно. Это не официальная оценка ВПР: ответ может быть верным и другими словами.</p></div>`;
+}
+const fmtTime = ms => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+/* =========================================================
+   ТЕСТ
+   ========================================================= */
+const X = { state: 'setup', count: 10, level: 'easy', qs: [], i: 0, start: 0, time: 0, deck: [], ptr: 0, prac: null, recorded: false };
+let timerId = null;
+const LEVELS = [['easy', 'Лёгкий', 'Определи профессию по картинке.'], ['medium', 'Средний', 'Профессия по инструментам, деятельности и пользе.'], ['hard', 'Сложный — «Как на ВПР»', 'Выбери фото А, Б или В и сам составь полный ответ (до 3 баллов за задание).']];
+function takeDiff(n) {
+  const out = []; let guard = 0;
+  while (out.length < n && guard++ < 600) {
+    if (X.ptr >= X.deck.length) { X.deck = shuffle(PR); X.ptr = 0; }
+    const q = X.deck[X.ptr++];
+    if (out.some(o => o.cat === q.cat || o.g === q.g)) { X.deck.push(q); continue; }
+    out.push(q);
+  }
+  return out;
+}
+const newVpr = () => ({ kind: 'vpr', ps: takeDiff(3), tonly: Math.random() < .5 ? Math.random() * 3 | 0 : -1, sel: null, a: ['', '', ''], auto: null, self: null });
+function genTest() {
+  X.deck = shuffle(PR); X.ptr = 0; X.qs = [];
+  for (let n = 0; n < X.count; n++) {
+    if (X.level === 'hard') { X.qs.push(newVpr()); continue; }
+    if (X.ptr >= X.deck.length) { X.deck = shuffle(PR); X.ptr = 0; }
+    const p = X.deck[X.ptr++];
+    const type = X.level === 'easy' ? 'pic' : ['tools', 'does', 'ben'][n % 3];
+    const q = build(type, p); q.kind = 'mc'; q.chosen = null; X.qs.push(q);
+  }
+  if (X.level === 'medium') X.qs = shuffle(X.qs);
+}
+function startTest() { genTest(); X.i = 0; X.state = 'run'; X.start = Date.now(); X.recorded = false; clearInterval(timerId); timerId = setInterval(() => { const el = $('#timer'); if (el) el.textContent = fmtTime(Date.now() - X.start); }, 1000); beep('tap'); renderTest(); memoBtn(); }
+function finishTest() {
+  clearInterval(timerId); X.time = Date.now() - X.start; X.state = 'done';
+  X.qs.forEach(q => { if (q.kind === 'vpr') { if (q.sel == null) { q.auto = [0, 0, 0]; } else q.auto = vprAuto(q.ps[q.sel], q.a); q.self = q.auto.slice(); } });
+  S.tests++;
+  const st = testStats();
+  X.qs.forEach(q => { if (q.kind === 'mc' && q.chosen !== q.correct) addTo('mistakes', q.p.id); if (q.kind === 'vpr' && q.sel != null && st.ptsOf(q) < 3) addTo('mistakes', q.ps[q.sel].id); });
+  save(); updateBest(); memoBtn(); renderTest(); window.scrollTo({ top: $('#v-test').offsetTop - 70, behavior: 'smooth' });
+  if (st.pct >= 80) { confetti(); beep('win'); } else beep('ok');
+}
+function testStats() {
+  const ptsOf = q => q.kind === 'mc' ? (q.chosen === q.correct ? 1 : 0) : q.self ? q.self.reduce((a, b) => a + b, 0) : 0;
+  const maxOf = q => q.kind === 'mc' ? 1 : 3;
+  const pts = X.qs.reduce((a, q) => a + ptsOf(q), 0), max = X.qs.reduce((a, q) => a + maxOf(q), 0);
+  const right = X.qs.filter(q => ptsOf(q) === maxOf(q)).length;
+  return { ptsOf, maxOf, pts, max, right, wrong: X.qs.length - right, pct: max ? Math.round(pts / max * 100) : 0 };
+}
+function updateBest() {
+  const st = testStats();
+  if (!S.best || st.pct > S.best.pct || (st.pct === S.best.pct && X.qs.length > S.best.n)) {
+    S.best = { pct: st.pct, n: X.qs.length, level: X.level, date: new Date().toLocaleDateString('ru-RU') }; save();
+  }
+}
+function renderTest() {
+  const box = $('#tbox');
+  if (X.state === 'setup') {
+    box.innerHTML = `<div class="setup"><div class="panel">
+      <h3>1. Сколько заданий?</h3><div class="chips" id="tCount">${[10, 15, 20, 30, 40].map(n => `<button class="chip" type="button" data-n="${n}" aria-pressed="${X.count === n}">${n} заданий</button>`).join('')}</div>
+      <h3 style="margin-top:18px">2. Уровень сложности</h3><div class="lvl" id="tLvl">${LEVELS.map(([k, t, d]) => `<button class="lv" type="button" data-l="${k}" aria-pressed="${X.level === k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+      <p class="note">Задания и варианты ответов перемешиваются при каждом запуске. Во время теста памятка и готовые ответы скрыты — они появятся после завершения.</p>
+      <div style="margin-top:14px"><button class="btn sun" type="button" id="tGo" style="font-size:20px;padding:12px 28px">Начать тест</button></div></div>
+      <div class="panel"><h3>Тренировка «Как на ВПР»</h3>
+      <p>Одно задание с тремя фотографиями А, Б, В. Выбери фото, ответь на три вопроса и сразу сравни свой ответ с образцом. Максимум — 3 балла.</p>
+      <div class="qtools" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['vrach', 'stroitel', 'povar'].map((id, i) => `<div><div class="tb c-${byId[id].cat}" style="padding:0;overflow:hidden">${scene(byId[id])}</div><div class="tn">${LET[i]}</div></div>`).join('')}</div>
+      <div style="margin-top:14px"><button class="btn" type="button" id="tPrac">Тренироваться</button></div>
+      ${S.best ? `<p class="note">Лучший результат теста: <b>${S.best.pct}%</b> (${S.best.n} заданий, ${S.best.date}).</p>` : ''}</div></div>`;
+    $('#tCount').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { X.count = +b.dataset.n; renderTest(); } };
+    $('#tLvl').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { X.level = b.dataset.l; renderTest(); } };
+    $('#tGo').onclick = startTest;
+    $('#tPrac').onclick = () => { X.deck = shuffle(PR); X.ptr = 0; X.prac = newVpr(); X.state = 'prac'; renderTest(); };
+    return;
+  }
+  if (X.state === 'prac') {
+    const t = X.prac, checked = !!t.self;
+    box.innerHTML = `${memoHTML()}<div class="panel qcard"><div class="qhead"><span class="qtype">Тренировка «Как на ВПР»</span>${spkBtn('Рассмотри фотографии. На них изображены представители разных профессий или предметы, которые они используют в своей работе. Выбери одну фотографию и ответь на вопросы.')}</div>
+      ${vprTaskHTML(t, 'pa', checked)}
+      ${checked ? `<h3>Твой результат: ${t.self.reduce((a, b) => a + b, 0)} из 3</h3>${critHTML(t, 'ps')}` : ''}
+      <div class="fb" style="padding:0;display:flex;flex-wrap:wrap;gap:8px">${checked ? '<button class="btn" type="button" id="pNew">Новое задание</button>' : '<button class="btn green" type="button" id="pChk">Проверить</button>'}<button class="btn ghost" type="button" id="pBack">К настройкам теста</button></div></div>`;
+    if (!checked) bindVpr(t, 'pa', renderTest);
+    const chk = $('#pChk'); if (chk) chk.onclick = () => {
+      if (t.sel == null) { toast('Сначала выбери фотографию А, Б или В'); return; }
+      if (!t.a.join('').trim()) { toast('Напиши ответы на вопросы'); return; }
+      t.auto = vprAuto(t.ps[t.sel], t.a); t.self = t.auto.slice();
+      const pts = t.self.reduce((a, b) => a + b, 0); S.answered++; if (pts === 3) { S.correct++; S.stars += 2; beep('win'); confetti(); } else { beep(pts ? 'ok' : 'bad'); addTo('mistakes', t.ps[t.sel].id); } save(); renderTest();
+    };
+    $$('[data-ps]').forEach(b => b.onclick = () => { const [i, v] = b.dataset.ps.split(':').map(Number); t.self[i] = v; renderTest(); });
+    const nw = $('#pNew'); if (nw) nw.onclick = () => { X.prac = newVpr(); renderTest(); };
+    $('#pBack').onclick = () => { X.state = 'setup'; renderTest(); };
+    return;
+  }
+  if (X.state === 'run') {
+    const q = X.qs[X.i], last = X.i === X.qs.length - 1;
+    let body;
+    if (q.kind === 'vpr') body = vprTaskHTML(q, 'ta', false);
+    else body = `<h3 class="qtitle">${q.title}</h3><div class="qbody">${q.vis}<div class="opts">${q.opts.map((o, i) => `<button class="opt ${o.long ? 'long' : ''} ${q.chosen === o.key ? 'sel' : ''}" type="button" data-tc="${o.key}"><span class="L">${LET[i]}</span><span>${o.html}</span></button>`).join('')}</div></div>`;
+    box.innerHTML = `<div class="panel qcard"><div class="tprog"><span>Задание ${X.i + 1} из ${X.qs.length}</span><div class="bar"><i style="width:${X.i / X.qs.length * 100}%"></i></div><span class="timer" id="timer">${fmtTime(Date.now() - X.start)}</span></div>
+      <div class="qhead"><span class="qtype">${q.kind === 'vpr' ? 'Как на ВПР • до 3 баллов' : TLABEL[q.type]}</span>${spkBtn(q.kind === 'vpr' ? 'Рассмотри фотографии. На них изображены представители разных профессий или предметы, которые они используют в своей работе. Выбери одну фотографию и ответь на вопросы.' : q.title + '. Варианты: ' + q.opts.map(o => o.html).join('; '))}</div>
+      ${body}
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px"><button class="btn ghost" type="button" id="tStop">Завершить досрочно</button><button class="btn ${last ? 'green' : ''}" type="button" id="tNext">${last ? 'Завершить тест' : 'Ответить и дальше →'}</button></div></div>`;
+    if (q.kind === 'vpr') bindVpr(q, 'ta', renderTest);
+    $$('[data-tc]').forEach(b => b.onclick = () => { q.chosen = b.dataset.tc; beep('tap'); $$('[data-tc]').forEach(x => x.classList.toggle('sel', x === b)); });
+    $('#tNext').onclick = () => {
+      if (q.kind === 'mc' && q.chosen == null) { toast('Выбери вариант ответа'); return; }
+      if (q.kind === 'vpr' && q.sel == null) { toast('Выбери фотографию А, Б или В'); return; }
+      if (last) finishTest(); else { X.i++; renderTest(); }
+    };
+    $('#tStop').onclick = () => openModal(`<div class="mtext" style="padding:30px"><h2>Завершить тест?</h2><p>Задания без ответа будут засчитаны как ошибки.</p><div class="mbtns"><button class="btn coral" type="button" id="yStop">Да, завершить</button><button class="btn ghost" type="button" id="nStop">Продолжить тест</button></div></div>`, 'confirm') || bindStop();
+    return;
+  }
+  /* результаты */
+  const st = testStats();
+  const msg = st.pct >= 90 ? 'Превосходно!' : st.pct >= 80 ? 'Отлично!' : st.pct >= 60 ? 'Хорошо, но есть что повторить' : 'Нужно ещё потренироваться';
+  const errs = X.qs.filter(q => q.kind === 'mc' && q.chosen !== q.correct);
+  const vprs = X.qs.filter(q => q.kind === 'vpr');
+  const rep = [...new Set(X.qs.filter(q => st.ptsOf(q) < st.maxOf(q)).map(q => q.kind === 'mc' ? q.p.id : (q.sel != null ? q.ps[q.sel].id : q.ps[0].id)))];
+  box.innerHTML = `<div class="panel"><div class="rhead"><div class="big">${st.pct}%</div><div><h3 style="font-size:30px">${msg}</h3><div class="bar" style="margin-top:10px"><i style="width:${st.pct}%"></i></div></div></div>
+    <div class="res"><div class="stat"><b>${X.qs.length}</b>заданий</div><div class="stat"><b style="color:#22a356">${st.right}</b>правильно</div><div class="stat"><b style="color:#ff5a5f">${st.wrong}</b>ошибок</div><div class="stat"><b>${st.pts}/${st.max}</b>баллов</div><div class="stat"><b>${st.pct}%</b>выполнено</div><div class="stat"><b>${fmtTime(X.time)}</b>время</div></div>
+    <div class="mbtns"><button class="btn sun" type="button" id="rAgain">Пройти ещё раз</button><button class="btn coral" type="button" id="rErr">Работа над ошибками</button><button class="btn ghost" type="button" id="rStudy">Вернуться к изучению</button><button class="btn ghost" type="button" id="rSet">Другие настройки</button></div>
+    ${rep.length ? `<h3 style="margin-top:20px">Профессии, которые нужно повторить</h3><div class="chips" style="margin-top:8px">${rep.map(id => `<button class="chip" type="button" data-card="${id}">${cap(byId[id].name)}</button>`).join('')}</div>` : '<p class="note" style="font-size:17px">Ошибок нет — ты настоящий знаток профессий!</p>'}
+    ${vprs.length ? `<h3 style="margin-top:22px">Проверь свои ответы «Как на ВПР»</h3>${vprs.map(t => { const n = X.qs.indexOf(t) + 1; if (t.sel == null) return `<div class="err"><div></div><div><b>Задание ${n}.</b> Фотография не выбрана — 0 баллов.</div></div>`; const p = t.ps[t.sel]; return `<div class="err"><div class="qpic c-${p.cat}">${scene(p)}</div><div><b>Задание ${n}. Фото ${LET[t.sel]} — ${st.ptsOf(t)} из 3 баллов</b>
+      <p>Твой ответ: 1) ${esc(t.a[0] || '—')}; 2) ${esc(t.a[1] || '—')}; 3) ${esc(t.a[2] || '—')}</p>${critHTML(t, 'rs', 'data-t="' + X.qs.indexOf(t) + '"')}</div></div>`; }).join('')}` : ''}
+    ${errs.length ? `<h3 style="margin-top:22px">Разбор ошибок</h3>${errs.map(q => { const ch = q.opts.find(o => o.key === q.chosen), ok = q.opts.find(o => o.key === q.correct); return `<div class="err"><div class="qpic c-${q.p.cat}">${scene(q.p)}</div><div><b>Задание ${X.qs.indexOf(q) + 1}. ${q.title}</b><p class="yours">Твой ответ: ${ch ? ch.html : 'нет ответа'}</p><p class="right">Правильно: ${ok.html}</p><p><span class="a-name">${nameSent(q.p)}</span> <span class="a-do">${q.p.does}</span> <span class="a-ben">${q.p.ben}</span></p></div></div>`; }).join('')}` : ''}
+  </div>`;
+  $('#rAgain').onclick = startTest;
+  $('#rErr').onclick = () => { G.pool = 'mist'; G.recent = []; G.q = null; location.hash = 'guess'; };
+  $('#rStudy').onclick = () => { F.mode = 'all'; location.hash = 'study'; };
+  $('#rSet').onclick = () => { X.state = 'setup'; renderTest(); };
+  box.querySelectorAll('[data-card]').forEach(b => b.onclick = () => openCard(b.dataset.card, true));
+  box.querySelectorAll('[data-rs]').forEach(b => b.onclick = () => { const q = X.qs[+b.dataset.t]; const [i, v] = b.dataset.rs.split(':').map(Number); q.self[i] = v; updateBest(); renderTest(); });
+}
+function bindStop() {
+  $('#yStop').onclick = () => { closeModal(); X.qs.forEach(q => { if (q.kind === 'mc' && q.chosen == null) q.chosen = '__none'; }); finishTest(); };
+  $('#nStop').onclick = closeModal;
+}
+
+/* =========================================================
+   МОИ УСПЕХИ
+   ========================================================= */
+const RANKS = [
+  ['Юный исследователь', 'Изучи 10 карточек', () => S.learned.length, 10, '#5bc0eb'],
+  ['Мастер инструментов', '15 верных ответов в заданиях про инструменты', () => S.toolsCorrect, 15, '#ff8a3d'],
+  ['Знаток профессий', 'Изучи 50 карточек', () => S.learned.length, 50, '#22a356'],
+  ['Эксперт по профессиям', '100 правильных ответов', () => S.correct, 100, '#b57edc'],
+  ['Чемпион ВПР', 'Тест от 15 заданий на 80% и выше', () => (S.best && S.best.n >= 15 && S.best.pct >= 80) ? 1 : 0, 1, '#ffc727']
+];
+const medal = (c, i) => `<svg viewBox="0 0 100 100" class="md"><path d="M30 4h16l8 34H38zM70 4H54l-8 34h16z" fill="#3b78c3" stroke="#2a3350" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="62" r="32" fill="${c}" stroke="#2a3350" stroke-width="3"/><circle cx="50" cy="62" r="23" fill="#fff" fill-opacity=".35"/><path d="M50 44l5.5 11 12 1.8-8.7 8.5 2 12L50 71.6 39.2 77.3l2-12-8.7-8.5 12-1.8z" fill="#fff" stroke="#2a3350" stroke-width="2.5" stroke-linejoin="round"/><text x="50" y="97" text-anchor="middle" font-size="0">${i}</text></svg>`;
+const diplomaReady = () => S.learned.length === N && S.best && S.best.pct >= 80 && S.best.n >= 10;
+function diplomaURL() {
+  try {
+    const c = document.createElement('canvas'); c.width = 1400; c.height = 990; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 1400, 990); g.addColorStop(0, '#fffdf3'); g.addColorStop(1, '#fff3cf'); x.fillStyle = g; x.fillRect(0, 0, 1400, 990);
+    x.lineWidth = 26; x.strokeStyle = '#2867f0'; x.strokeRect(30, 30, 1340, 930);
+    x.lineWidth = 6; x.strokeStyle = '#ffc727'; x.strokeRect(66, 66, 1268, 858);
+    const star = (cx, cy, r, col) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); x.fillStyle = col; x.fill(); };
+    [[130, 130], [1270, 130], [130, 860], [1270, 860]].forEach(([a, b]) => star(a, b, 34, '#ffc727'));
+    x.textAlign = 'center'; x.fillStyle = '#2867f0'; x.font = '900 120px Rubik, Arial, sans-serif'; x.fillText('ДИПЛОМ', 700, 230);
+    x.fillStyle = '#ff5a5f'; x.font = '800 54px Rubik, Arial, sans-serif'; x.fillText('«Знаток мира профессий»', 700, 315);
+    x.fillStyle = '#1d2540'; x.font = '700 38px Nunito, Arial, sans-serif'; x.fillText('награждается', 700, 400);
+    const nm = (S.name || '').trim() || 'Имя ученика';
+    x.font = '900 76px Rubik, Arial, sans-serif'; x.fillStyle = '#1d2540'; let fs = 76; while (x.measureText(nm).width > 1100 && fs > 30) { fs -= 4; x.font = `900 ${fs}px Rubik, Arial, sans-serif`; } x.fillText(nm, 700, 500);
+    x.fillStyle = '#ffc727'; x.fillRect(300, 525, 800, 6);
+    x.fillStyle = '#1d2540'; x.font = '700 34px Nunito, Arial, sans-serif';
+    x.fillText(`за изучение всех ${N} профессий тренажёра «Мир профессий»`, 700, 600);
+    x.fillText(`и успешное прохождение итогового теста${S.best ? ' с результатом ' + S.best.pct + '%' : ''}`, 700, 650);
+    x.fillStyle = '#5a6480'; x.font = '700 30px Nunito, Arial, sans-serif'; x.fillText('Окружающий мир • 4 класс • Подготовка к ВПР 2027', 700, 730);
+    x.fillText('Дата: ' + new Date().toLocaleDateString('ru-RU'), 420, 850); x.fillText('Учитель: ____________', 980, 850);
+    x.beginPath(); x.arc(700, 830, 62, 0, 7); x.fillStyle = '#ffc727'; x.fill(); x.lineWidth = 6; x.strokeStyle = '#d9a300'; x.stroke(); star(700, 832, 44, '#fff');
+    return c.toDataURL('image/png');
+  } catch (e) { return ''; }
+}
+function renderSuccess() {
+  const ln = S.learned.length, best = S.best;
+  const prog = Math.round(ln / N * 60 + (best ? best.pct : 0) * .4);
+  const rep = [...new Set(S.later.concat(S.mistakes))];
+  const ready = diplomaReady(), url = diplomaURL();
+  $('#sbox').innerHTML = `<div class="tiles">
+    <div class="tile"><b>${ln} / ${N}</b><span>изучено профессий</span><div class="bar" style="margin-top:8px"><i style="width:${ln / N * 100}%"></i></div></div>
+    <div class="tile"><b>${prog}%</b><span>общий прогресс</span><div class="bar" style="margin-top:8px"><i style="width:${prog}%"></i></div></div>
+    <div class="tile"><b>${S.correct}</b><span>правильных ответов из ${S.answered}</span></div>
+    <div class="tile"><b>${best ? best.pct + '%' : '—'}</b><span>${best ? `лучший тест (${best.n} заданий)` : 'лучший результат теста'}</span></div>
+    <div class="tile"><b style="color:#e5a400">★ ${S.stars}</b><span>звёзд заработано</span></div>
+    <div class="tile"><b>${S.tests}</b><span>тестов пройдено</span></div></div>
+    <p class="note">Общий прогресс складывается из изученных карточек (60%) и лучшего результата теста (40%).${storageOk ? ' Прогресс сохраняется в этом браузере.' : ' Сохранение в браузере недоступно: прогресс сбросится после закрытия страницы.'}</p>
+    <h3 style="margin:22px 0 12px;font-size:26px">Игровые звания и награды</h3>
+    <div class="ranks">${RANKS.map(([t, d, f, goal, c], i) => { const v = Math.min(f(), goal), on = v >= goal; return `<div class="rank ${on ? '' : 'off'}">${medal(c, i)}<h3>${t}</h3><p>${d}</p><div class="bar"><i style="width:${v / goal * 100}%"></i></div><p>${on ? '<b style="color:#22a356">Получено!</b>' : `${v} из ${goal}`}</p></div>`; }).join('')}</div>
+    <div class="two">
+      <div class="panel"><h3 style="font-size:24px;margin-bottom:10px">Изучено по разделам</h3>${Object.keys(CATS).map(k => { const all = PR.filter(p => p.cat === k), d = all.filter(p => S.learned.includes(p.id)).length; return `<div class="catrow"><span>${CATS[k]}</span><div class="bar"><i style="width:${d / all.length * 100}%"></i></div><em>${d}/${all.length}</em></div>`; }).join('')}
+      <h3 style="font-size:24px;margin:18px 0 10px">Нужно повторить</h3>${rep.length ? `<div class="chips">${rep.map(id => `<button class="chip" type="button" data-card="${id}">${cap(byId[id].name)}</button>`).join('')}</div>
+      <div class="mbtns" style="margin-top:12px"><button class="btn coral sm" type="button" id="sErr">Работа над ошибками</button><button class="btn ghost sm" type="button" id="sLater">Открыть карточки «Повторить позже»</button></div>` : '<p class="note" style="font-size:16px">Пока нечего повторять — так держать!</p>'}</div>
+      <div class="panel"><h3 style="font-size:24px;margin-bottom:10px">Диплом «Знаток мира профессий»</h3>
+      <label class="fld">Имя и фамилия ученика<input id="dName" type="text" maxlength="40" value="${esc(S.name)}" placeholder="Например: Маша Иванова" autocomplete="off"></label>
+      <div class="dip">${url ? `<img id="dImg" src="${url}" alt="Диплом «Знаток мира профессий»">` : '<p class="empty">Не удалось нарисовать диплом в этом браузере.</p>'}${ready ? '' : `<div class="lock"><div>Диплом откроется, когда ты:<br>${ln === N ? '✓' : '○'} изучишь все ${N} карточек (сейчас ${ln})<br>${best && best.pct >= 80 && best.n >= 10 ? '✓' : '○'} пройдёшь тест от 10 заданий на 80% и выше</div></div>`}</div>
+      <div class="mbtns" style="margin-top:12px"><button class="btn sun" type="button" id="dPrint" ${ready && url ? '' : 'disabled'}>Распечатать диплом</button><button class="btn ghost" type="button" id="dSave" ${ready && url ? '' : 'disabled'}>Открыть как картинку</button></div></div>
+    </div>
+    <div class="panel" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><span style="font-weight:800">Начать заново? Все звёзды, изученные карточки и результаты будут удалены.</span><button class="btn coral" type="button" id="sReset">Сбросить результаты</button></div>`;
+  $('#sbox').querySelectorAll('[data-card]').forEach(b => b.onclick = () => openCard(b.dataset.card, true));
+  const se = $('#sErr'); if (se) se.onclick = () => { G.pool = 'mist'; G.recent = []; G.q = null; location.hash = 'guess'; };
+  const sl = $('#sLater'); if (sl) sl.onclick = () => { F.mode = 'later'; F.cat = 'all'; location.hash = 'study'; };
+  const dn = $('#dName'); dn.onchange = () => { S.name = dn.value.trim(); save(); renderSuccess(); };
+  $('#dPrint').onclick = () => {
+    const u = diplomaURL(); $('#printArea').innerHTML = `<img src="${u}" alt="Диплом">`;
+    try { window.print(); } catch (e) { }
+    setTimeout(() => toast('Если окно печати не открылось, нажми «Открыть как картинку», сохрани изображение и распечатай его.'), 600);
+  };
+  $('#dSave').onclick = () => openModal(`<div class="mtext" style="padding:30px"><h2>Диплом</h2><p class="note" style="font-size:16px">Нажми на картинку правой кнопкой мыши (на планшете — удерживай пальцем) и выбери «Сохранить изображение». Затем распечатай файл.</p><img src="${diplomaURL()}" alt="Диплом «Знаток мира профессий»" style="width:100%;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.15)"></div>`, 'dip');
+  $('#sReset').onclick = () => {
+    openModal(`<div class="mtext" style="padding:30px"><h2>Сбросить все результаты?</h2><p>Изученные карточки, звёзды, награды и лучший результат будут удалены. Это действие нельзя отменить.</p><div class="mbtns"><button class="btn coral" type="button" id="yRes">Да, сбросить</button><button class="btn ghost" type="button" id="nRes">Отмена</button></div></div>`, 'confirm');
+    $('#yRes').onclick = () => { const snd = S.sound; S = Object.assign({}, DEF, { learned: [], later: [], mistakes: [], sound: snd }); save(); G.total = G.right = G.streak = 0; closeModal(); toast('Результаты сброшены'); renderSuccess(); };
+    $('#nRes').onclick = closeModal;
+  };
+  if (ready && !S.dipShown) { S.dipShown = true; save(); setTimeout(() => { confetti(); beep('win'); toast('Поздравляем! Ты заслужил диплом «Знаток мира профессий»!'); }, 300); }
+}
+
+/* ---------- старт ---------- */
+show(location.hash.slice(1) || 'study');
+}
+
+</script>
+</body>
+</html>
